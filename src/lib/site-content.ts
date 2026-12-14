@@ -147,7 +147,7 @@ export const systems: System[] = [
     links: [
       { label: "Live Website", href: "https://metriclens-ai.onrender.com" },
       { label: "Live API Docs", href: "https://metriclens-ai.onrender.com/docs" },
-      { label: "GitHub Repo", href: "https://github.com/venkatasai31-07/metriclens-ai" },
+      { label: "GitHub Repo", href: "https://github.com/fastflexdigital/metriclens-ai" },
     ],
     details: {
       title: "MetricLens AI — Business Analytics System",
@@ -171,7 +171,7 @@ export const systems: System[] = [
     links: [
       { label: "Live Website", href: "https://knowbase-ai-rvjn.onrender.com" },
       { label: "Live API Docs", href: "https://knowbase-ai-rvjn.onrender.com/docs" },
-      { label: "GitHub Repo", href: "https://github.com/venkatasai31-07/knowbase-ai" },
+      { label: "GitHub Repo", href: "https://github.com/fastflexdigital/knowbase-ai" },
     ],
     details: {
       title: "KnowBase AI — RAG Support Workspace",
