@@ -144,7 +144,11 @@ export const systems: System[] = [
       "Upload CSV/XLSX files for automated Pandas cleaning, SQLite ingestion, interactive KPI & trend charts, clean CSV export, and read-only NL-to-SQL AI Q&A.",
     stack: ["Python", "Pandas", "FastAPI", "React", "SQLite / SQL", "Gemini API"],
     proof: "Verified on 164 cleaned sales rows ($439,167.02 total revenue); backend & frontend tests passing.",
-    links: [{ label: "GitHub", href: "https://github.com/venkatasai31-07" }],
+    links: [
+      { label: "Live Website", href: "https://metriclens-ai.onrender.com" },
+      { label: "Live API Docs", href: "https://metriclens-ai.onrender.com/docs" },
+      { label: "GitHub Repo", href: "https://github.com/venkatasai31-07/metriclens-ai" },
+    ],
     details: {
       title: "MetricLens AI — Business Analytics System",
       summary:
@@ -164,7 +168,11 @@ export const systems: System[] = [
       "Document & FAQ admin workspace that extracts PDF, DOCX, TXT, and Markdown files into a hybrid RAG chatbot with source citations and persistent chat history.",
     stack: ["Python", "FastAPI", "React", "Hybrid RAG", "Gemini API", "SQLite"],
     proof: "Multi-thread chat persistence + source-cited retrieval with automated tests passing.",
-    links: [{ label: "GitHub", href: "https://github.com/venkatasai31-07" }],
+    links: [
+      { label: "Live Website", href: "https://knowbase-ai-rvjn.onrender.com" },
+      { label: "Live API Docs", href: "https://knowbase-ai-rvjn.onrender.com/docs" },
+      { label: "GitHub Repo", href: "https://github.com/venkatasai31-07/knowbase-ai" },
+    ],
     details: {
       title: "KnowBase AI — RAG Support Workspace",
       summary:
