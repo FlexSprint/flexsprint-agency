@@ -16,8 +16,8 @@ export const site = {
     "https://wa.me/917993989966?text=Hi%20FlexSprint%2C%20I%27d%20like%20a%20free%2015-minute%20audit.",
   linkedin: "https://www.linkedin.com/in/venkata-sai-penumudi/",
   linkedinLabel: "linkedin.com/in/venkata-sai-penumudi",
-  githubOrg: "https://github.com/fastflexdigital",
-  githubOrgLabel: "github.com/fastflexdigital",
+  githubOrg: "https://github.com/FlexSprint",
+  githubOrgLabel: "github.com/FlexSprint",
   githubPersonal: "https://github.com/venkatasai31-07",
   githubPersonalLabel: "github.com/venkatasai31-07",
   footerNote: "AI Automations, Dashboards & Custom Web Apps",
@@ -132,7 +132,7 @@ export const systems: System[] = [
     links: [
       { label: "Live Website", href: "https://fastflex-leadflow-web-xzxq.onrender.com" },
       { label: "Live API Docs", href: "https://fastflex-leadflow-api-xzxq.onrender.com/docs" },
-      { label: "GitHub Repo", href: "https://github.com/fastflexdigital/agency-lead-automation" },
+      { label: "GitHub Repo", href: "https://github.com/FlexSprint/agency-lead-automation" },
     ],
     details: null,
   },
@@ -147,7 +147,7 @@ export const systems: System[] = [
     links: [
       { label: "Live Website", href: "https://metriclens-ai.onrender.com" },
       { label: "Live API Docs", href: "https://metriclens-ai.onrender.com/docs" },
-      { label: "GitHub Repo", href: "https://github.com/fastflexdigital/metriclens-ai" },
+      { label: "GitHub Repo", href: "https://github.com/FlexSprint/metriclens-ai" },
     ],
     details: {
       title: "MetricLens AI — Business Analytics System",
@@ -171,7 +171,7 @@ export const systems: System[] = [
     links: [
       { label: "Live Website", href: "https://knowbase-ai-rvjn.onrender.com" },
       { label: "Live API Docs", href: "https://knowbase-ai-rvjn.onrender.com/docs" },
-      { label: "GitHub Repo", href: "https://github.com/fastflexdigital/knowbase-ai" },
+      { label: "GitHub Repo", href: "https://github.com/FlexSprint/knowbase-ai" },
     ],
     details: {
       title: "KnowBase AI — RAG Support Workspace",
