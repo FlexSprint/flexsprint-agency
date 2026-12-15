@@ -203,12 +203,12 @@ export const systems: System[] = [
     kicker: "Lead follow-up system",
     name: "LeadPulse AI",
     viz: "leads",
-    problem: "Enquiries sat in inboxes for hours, and slow replies meant lost deals.",
+    problem: "Enquiries sit in inboxes for hours, and slow replies mean lost deals.",
     solution:
-      "Every new enquiry lands in one place, a reply is drafted for you to approve in seconds, and follow-ups go out on time without anyone chasing them.",
+      "Every new enquiry lands in one place, a reply is drafted for you to approve in minutes, and follow-ups go out on time without anyone chasing them.",
     stack: [],
-    big: "0 missed leads",
-    bigLabel: "every enquiry is captured and tracked",
+    big: "Every lead",
+    bigLabel: "captured, tracked and followed up",
     checks: ["Replies drafted in minutes, not hours", "Whole sales pipeline on one screen"],
     links: [
       { label: "Try the live demo", href: "https://fastflex-leadflow-web-xzxq.onrender.com" },
@@ -219,7 +219,7 @@ export const systems: System[] = [
     kicker: "Reporting dashboard",
     name: "MetricLens AI",
     viz: "chart",
-    problem: "The team lost hours every week cleaning spreadsheets just to see their own numbers.",
+    problem: "Teams lose hours every week cleaning spreadsheets just to see their own numbers.",
     solution:
       "Upload the usual Excel or CSV export and get clean data, live charts, and answers to questions asked in plain English.",
     stack: [],
@@ -239,13 +239,13 @@ export const systems: System[] = [
     name: "KnowBase AI",
     viz: "chat",
     problem:
-      "Staff kept answering the same customer questions by digging through scattered PDFs and policies.",
+      "Staff answer the same customer questions again and again, digging through scattered PDFs and policies.",
     solution:
       "An assistant that answers from your own documents and shows the exact page each answer came from, so customers and staff can trust it.",
     stack: [],
     big: "24/7",
     bigLabel: "answers from your own documents",
-    checks: ["Every answer shows its source", "Only uses your information, never guesses"],
+    checks: ["Every answer shows its source", "Answers only from your documents"],
     links: [
       { label: "Try the live demo", href: "https://knowbase-ai-rvjn.onrender.com" },
       { label: "See the code", href: "https://github.com/FlexSprint/knowbase-ai" },

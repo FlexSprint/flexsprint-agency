@@ -1625,6 +1625,9 @@ body.ready .hup {
   border-left: 2px solid var(--acc2);
   color: var(--ink);
 }
+.about .quote {
+  margin: 36px 0 0;
+}
 .sg {
   display: grid;
   grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
@@ -3064,6 +3067,9 @@ footer {
     font-size: 15px;
   }
 
+  .links a:nth-child(2):last-child {
+    grid-column: 1 / -1;
+  }
   .links a:not(:first-child) svg {
     display: none;
   }
