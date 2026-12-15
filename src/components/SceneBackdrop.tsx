@@ -230,10 +230,10 @@ export function SceneBackdrop() {
           my = e.clientY / window.innerHeight - 0.5;
         };
         window.addEventListener("resize", size);
-        window.addEventListener("pointermove", onMove, { passive: true });
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!still) window.addEventListener("pointermove", onMove, { passive: true });
         size();
 
-        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const clk = new T.Clock();
         const anchor = document.getElementById("orb");
         const loop = () => {
@@ -244,21 +244,22 @@ export function SceneBackdrop() {
             if (!still && !document.hidden) raf = requestAnimationFrame(loop);
             return;
           }
-          const t = clk.getElapsedTime();
+          const t = still ? 0 : clk.getElapsedTime();
           const g = (box ? undefined : POSES[sceneState.name]) ?? POSES["hero"]!;
           (Object.keys(cur) as (keyof Pose)[]).forEach((k) => {
-            cur[k] += (g[k] - cur[k]) * 0.045;
+            cur[k] += (g[k] - cur[k]) * (still ? 1 : 0.045);
           });
-          const sy = window.scrollY;
+          const sy = still ? 0 : window.scrollY;
           vel += (sy - ly - vel) * 0.1;
           ly = sy;
           tx += (mx - tx) * 0.05;
           ty += (my - ty) * 0.05;
           rings.forEach((r: any, i: number) => {
+            r.scale.setScalar(1 + ((cur.sp - 1) * (i + 1)) / 2);
+            if (still) return;
             r.rotation.x +=
               (0.0025 + Math.min(Math.abs(vel), 60) * 0.0005) * (i % 2 ? 1 : -1) * (1 + i * 0.3);
             r.rotation.y += 0.0035 * (i + 1) * 0.5;
-            r.scale.setScalar(1 + ((cur.sp - 1) * (i + 1)) / 2);
           });
           morph(t);
           orbs.forEach((o: any, i: number) => {
@@ -289,10 +290,17 @@ export function SceneBackdrop() {
         };
         document.addEventListener("visibilitychange", onVis);
         loop();
+        // Reduced motion: no animation loop, but keep the object in its place as the page scrolls.
+        if (still) {
+          window.addEventListener("scroll", loop, { passive: true });
+          window.addEventListener("resize", loop);
+        }
 
         cleanup = () => {
           cancelAnimationFrame(raf);
           window.removeEventListener("resize", size);
+          window.removeEventListener("scroll", loop);
+          window.removeEventListener("resize", loop);
           window.removeEventListener("pointermove", onMove);
           document.removeEventListener("visibilitychange", onVis);
           pmrem.dispose();
