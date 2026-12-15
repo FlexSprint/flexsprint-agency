@@ -852,7 +852,8 @@ function Index() {
                 <Split text={pricingIntro.title} accent={pricingIntro.accent} />
                 <p className="lede rv">{pricingIntro.body}</p>
               </div>
-              <div className={`ccy glass rv${inr ? " inr" : ""}`}>
+              {/* State lives in data-cur: changing className would drop the "in" class the reveal adds. */}
+              <div className="ccy glass rv" data-cur={inr ? "inr" : "usd"}>
                 <span className="k" />
                 <button type="button" aria-pressed={!inr} onClick={() => setInr(false)}>
                   USD

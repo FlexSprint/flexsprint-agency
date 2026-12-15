@@ -1491,7 +1491,7 @@ body.ready .hup {
   background: linear-gradient(135deg, #6b6bff, #4d4dff);
   transition: transform 0.5s var(--ease);
 }
-.ccy.inr .k {
+.ccy[data-cur="inr"] .k {
   transform: translateX(100%);
 }
 .tiers {
