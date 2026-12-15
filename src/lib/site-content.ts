@@ -66,18 +66,16 @@ export const strip = {
   footnote: "Screens from our live demo systems, shown with sample records",
 };
 
-export const techLabel = "Built on production-grade tools";
+export const techLabel = "What every client gets";
 export const tech = [
-  "FastAPI",
-  "React",
-  "Gemini AI",
-  "Pandas",
-  "PostgreSQL",
-  "RAG with citations",
-  "Pytest",
-  "TypeScript",
-  "SQLite",
-  "Docker",
+  "Fixed price, agreed up front",
+  "Free 15-min audit",
+  "You own everything",
+  "No lock-in",
+  "Tested before handover",
+  "Works on any device",
+  "Clear milestones and dates",
+  "Training for your team",
 ];
 
 export const servicesIntro = {
@@ -131,12 +129,12 @@ export const services: Service[] = [
     tag: "Development",
     title: "Custom Web Development",
     hook: "Get the tool your team actually needs.",
-    body: "Client portals, admin panels and SaaS products, built on modern, secure technology and handed over with full source code.",
+    body: "Client portals, admin panels and SaaS products, built to be secure and fast, and handed over fully to you.",
     gets: [
       "Client portals and admin panels",
-      "SaaS MVPs and internal tools",
-      "Secure database and logins",
-      "Full code and docs, owned by you",
+      "A first version of your product, ready to launch",
+      "Secure logins and safe data storage",
+      "Everything handed over and owned by you",
     ],
     bestFor: "Startups and growing businesses",
   },
@@ -150,7 +148,7 @@ export const services: Service[] = [
       "Dashboard and app screen design",
       "Dark and light themes",
       "Works on every screen size",
-      "Design built directly in React",
+      "What you approve is exactly what gets built",
     ],
     bestFor: "SaaS products and internal tools",
   },
@@ -184,7 +182,7 @@ export const workIntro = {
   eyebrow: "Our work",
   title: "Real systems,",
   accent: "live today.",
-  body: "Try the live demos or read the code. Every project ships with automated tests and documentation.",
+  body: "Try the live demos yourself. Each one solves a problem that costs small businesses time and money every week.",
 };
 
 export type System = {
@@ -202,54 +200,55 @@ export type System = {
 
 export const systems: System[] = [
   {
-    kicker: "Workflow & Lead Automation CRM",
+    kicker: "Lead follow-up system",
     name: "LeadPulse AI",
     viz: "leads",
-    problem: "Small agencies lose leads to slow manual follow-ups and messy spreadsheets.",
+    problem: "Enquiries sat in inboxes for hours, and slow replies meant lost deals.",
     solution:
-      "Full-stack CRM with a public /capture page, automated follow-up queues, a pipeline dashboard and Gemini reply drafting with deterministic fallback.",
-    stack: ["FastAPI", "React", "Gemini API", "PostgreSQL / SQLite", "Pytest", "Vitest"],
-    big: "149 + 49",
-    bigLabel: "backend + frontend tests passing",
-    checks: ["88.46% backend coverage", "Deterministic AI fallback"],
+      "Every new enquiry lands in one place, a reply is drafted for you to approve in seconds, and follow-ups go out on time without anyone chasing them.",
+    stack: [],
+    big: "0 missed leads",
+    bigLabel: "every enquiry is captured and tracked",
+    checks: ["Replies drafted in minutes, not hours", "Whole sales pipeline on one screen"],
     links: [
-      { label: "Live website", href: "https://fastflex-leadflow-web-xzxq.onrender.com" },
-      { label: "Live API docs", href: "https://fastflex-leadflow-api-xzxq.onrender.com/docs" },
-      { label: "GitHub repo", href: "https://github.com/FlexSprint/agency-lead-automation" },
+      { label: "Try the live demo", href: "https://fastflex-leadflow-web-xzxq.onrender.com" },
+      { label: "See the code", href: "https://github.com/FlexSprint/agency-lead-automation" },
     ],
   },
   {
-    kicker: "AI Reporting & Analytics",
+    kicker: "Reporting dashboard",
     name: "MetricLens AI",
     viz: "chart",
-    problem: "Teams spend hours every week cleaning raw Excel/CSV exports to track KPIs.",
+    problem: "The team lost hours every week cleaning spreadsheets just to see their own numbers.",
     solution:
-      "Upload CSV/XLSX for Pandas cleaning, SQLite ingestion, KPI and trend charts, clean CSV export and read-only NL-to-SQL Q&A.",
-    stack: ["Python", "Pandas", "FastAPI", "React", "SQLite / SQL", "Gemini API"],
-    big: "$439,167.02",
-    bigLabel: "revenue verified across 164 cleaned rows",
-    checks: ["Read-only NL-to-SQL analyst", "Backend & frontend tests passing"],
+      "Upload the usual Excel or CSV export and get clean data, live charts, and answers to questions asked in plain English.",
+    stack: [],
+    big: "1 upload",
+    bigLabel: "from messy spreadsheet to live dashboard",
+    checks: [
+      "Ask questions in plain English, get exact numbers",
+      "Clean report ready to download any time",
+    ],
     links: [
-      { label: "Live website", href: "https://metriclens-ai.onrender.com" },
-      { label: "Live API docs", href: "https://metriclens-ai.onrender.com/docs" },
-      { label: "GitHub repo", href: "https://github.com/FlexSprint/metriclens-ai" },
+      { label: "Try the live demo", href: "https://metriclens-ai.onrender.com" },
+      { label: "See the code", href: "https://github.com/FlexSprint/metriclens-ai" },
     ],
   },
   {
-    kicker: "AI Knowledge & Support",
+    kicker: "Customer support assistant",
     name: "KnowBase AI",
     viz: "chat",
-    problem: "Support teams answer the same questions across scattered SOPs and PDFs.",
+    problem:
+      "Staff kept answering the same customer questions by digging through scattered PDFs and policies.",
     solution:
-      "Document and FAQ workspace that turns PDF, DOCX, TXT and Markdown into a hybrid RAG chatbot with source citations and saved chat history.",
-    stack: ["Python", "FastAPI", "React", "Hybrid RAG", "Gemini API", "SQLite"],
-    big: "Cited",
-    bigLabel: "every answer links to its source",
-    checks: ["Multi-thread chat history", "Automated tests passing"],
+      "An assistant that answers from your own documents and shows the exact page each answer came from, so customers and staff can trust it.",
+    stack: [],
+    big: "24/7",
+    bigLabel: "answers from your own documents",
+    checks: ["Every answer shows its source", "Only uses your information, never guesses"],
     links: [
-      { label: "Live website", href: "https://knowbase-ai-rvjn.onrender.com" },
-      { label: "Live API docs", href: "https://knowbase-ai-rvjn.onrender.com/docs" },
-      { label: "GitHub repo", href: "https://github.com/FlexSprint/knowbase-ai" },
+      { label: "Try the live demo", href: "https://knowbase-ai-rvjn.onrender.com" },
+      { label: "See the code", href: "https://github.com/FlexSprint/knowbase-ai" },
     ],
   },
 ];
@@ -269,9 +268,9 @@ export const why = [
   {
     topic: "Code ownership",
     them: "Licensed or locked to the agency",
-    us: "100% of the GitHub source is yours",
+    us: "Everything we build is 100% yours",
   },
-  { topic: "Quality", them: "Manual spot checks", us: "Automated tests check every feature" },
+  { topic: "Quality", them: "Manual spot checks", us: "Every feature is tested before you get it" },
   {
     topic: "AI reliability",
     them: "Breaks when the AI service has an outage",
@@ -350,22 +349,21 @@ export const pricingTiers: PricingTier[] = [
 
 export const about = {
   eyebrow: "About FlexSprint",
-  title: "Engineering-led.",
+  title: "Built around your business.",
   accent: "No bloated retainers.",
   quote:
-    "Instead of generic templates or slow agency handoffs, every build ships with tests, fallbacks and full code ownership.",
+    "No generic templates and no slow agency handoffs: you get a working system, a fixed price and full ownership.",
   paragraphs: [
-    "FlexSprint is a boutique AI Automation & Web Systems studio founded by Penumudi Venkata Sai, combining software engineering, data analytics and AI evaluation experience from Handshake AI, Scaler AI Labs, upGrad and Outlier AI.",
-    "Builds are milestone-based, using Python (FastAPI, Pandas), React, SQL (PostgreSQL, SQLite) and Gemini AI, backed by automated test suites, offline fallbacks and 100% client source-code ownership.",
+    "FlexSprint is a small AI automation and web studio founded by Penumudi Venkata Sai, with hands-on experience from Handshake AI, Scaler AI Labs, upGrad and Outlier AI.",
+    "You work directly with the person building your system. Every project runs in short milestones at a fixed price, is tested before handover, and is fully yours when it is done.",
   ],
 };
 
 export const stack = [
-  { group: "Languages", items: "Python, Core Java, JavaScript, TypeScript, SQL" },
-  { group: "Backend & APIs", items: "FastAPI, Flask, REST APIs, auth flows" },
-  { group: "Frontend & BI", items: "React, HTML5, CSS3, Pandas, NumPy" },
-  { group: "Data & cloud", items: "PostgreSQL, MySQL, SQLite, SQLAlchemy, Docker" },
-  { group: "AI & QA", items: "Gemini API, RAG, Pytest, Vitest, Git, Linux" },
+  { group: "You talk to", items: "The person building it, not an account manager" },
+  { group: "You pay", items: "A fixed price per milestone, agreed up front" },
+  { group: "You get", items: "A working system, a simple guide and team training" },
+  { group: "You own", items: "All of it, with no lock-in or monthly licence" },
 ];
 
 export const faqIntro = { eyebrow: "FAQ", title: "Common", accent: "questions." };
@@ -376,23 +374,23 @@ export const faqs = [
   },
   {
     q: "Do I own the code?",
-    a: "Yes. You get 100% of the source code on GitHub, plus documentation and a handover session. There is no lock-in.",
+    a: "Yes. Everything we build is yours, with a simple guide and a handover session. There is no lock-in and no monthly licence.",
   },
   {
     q: "What services does FlexSprint provide?",
-    a: "Four core services: AI automations and assistants, data analysis and live dashboards, custom web development (React + FastAPI portals and SaaS MVPs), and web app and dashboard UI/UX design.",
+    a: "Four core services: AI automations and assistants, data analysis and live dashboards, custom web apps and client portals, and easy-to-use dashboard and app design.",
   },
   {
     q: "Can you automate our messy Excel or CSV spreadsheets?",
-    a: "Yes. With Python, Pandas and SQL we turn raw exports into automated cleaning pipelines, clean CSV downloads, KPI dashboards and plain-English AI Q&A.",
+    a: "Yes. Your raw exports are cleaned automatically and turned into a live dashboard, clean downloads, and answers to questions you ask in plain English.",
   },
   {
     q: "How do your AI support assistants stay accurate?",
-    a: "They answer strictly from your uploaded PDFs, DOCX files, Markdown docs and FAQs, showing exact source citations alongside saved conversation history.",
+    a: "They only answer from your own documents and FAQs, and every answer shows exactly where it came from, so nothing is made up.",
   },
   {
     q: "How are projects priced?",
-    a: "Fixed milestones after a free 15-minute audit, from $299 (₹24,999) for focused automation or dashboard builds and from $699 (₹54,999) for full-stack AI web systems.",
+    a: "Fixed milestones after a free 15-minute audit, from $299 (₹24,999) for focused automation or dashboard builds and from $699 (₹54,999) for a complete custom AI web system.",
   },
 ];
 

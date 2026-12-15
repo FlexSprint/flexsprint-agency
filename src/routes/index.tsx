@@ -781,11 +781,13 @@ function Index() {
                     <p>
                       <b>Solution.</b> {s.solution}
                     </p>
-                    <div className="tags">
-                      {s.stack.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
+                    {s.stack.length > 0 && (
+                      <div className="tags">
+                        {s.stack.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <div className="side">
                     <div className="cv">
