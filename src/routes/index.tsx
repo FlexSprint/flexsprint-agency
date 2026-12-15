@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import {
+  Children,
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 
 import { SceneBackdrop } from "@/components/SceneBackdrop";
 import { sceneState } from "@/lib/scene-state";
@@ -186,6 +194,62 @@ function Viz({ kind }: { kind: System["viz"] }) {
   );
 }
 
+/** A normal grid on larger screens; on phones a swipeable row with tappable dots. */
+function Rail({
+  className,
+  id,
+  label,
+  children,
+}: {
+  className: string;
+  id?: string;
+  label: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const items = () => Array.from(ref.current?.children ?? []) as HTMLElement[];
+  const onScroll = () => {
+    const el = ref.current;
+    if (!el) return;
+    const mid = el.getBoundingClientRect().left + el.clientWidth / 2;
+    const dist = items().map((c) => {
+      const b = c.getBoundingClientRect();
+      return Math.abs(b.left + b.width / 2 - mid);
+    });
+    setActive(dist.indexOf(Math.min(...dist)));
+  };
+  const go = (i: number) => {
+    const el = ref.current;
+    const c = items()[i];
+    if (!el || !c) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const by =
+      c.getBoundingClientRect().left -
+      el.getBoundingClientRect().left -
+      (el.clientWidth - c.offsetWidth) / 2;
+    el.scrollBy({ left: by, behavior: still ? "auto" : "smooth" });
+  };
+  return (
+    <>
+      <div className={`rail ${className}`} id={id} ref={ref} onScroll={onScroll}>
+        {children}
+      </div>
+      <div className="dots" role="group" aria-label={label}>
+        {Array.from({ length: Children.count(children) }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Show ${i + 1} of ${Children.count(children)}`}
+            aria-current={active === i}
+            onClick={() => go(i)}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
 const navLinks = [
   ["#services", "Services"],
   ["#process", "How it works"],
@@ -206,6 +270,23 @@ function Index() {
   const [sent, setSent] = useState(false);
   const [activeNav, setActiveNav] = useState("");
   const [navHidden, setNavHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [barOn, setBarOn] = useState(false);
+
+  // Phone menu: close on Escape or a tap outside it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const tap = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest?.("nav.top")) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", key);
+    window.addEventListener("pointerdown", tap);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("pointerdown", tap);
+    };
+  }, [menuOpen]);
 
   // Intro loader.
   useEffect(() => {
@@ -363,6 +444,7 @@ function Index() {
     const steps = $$(".ps");
     const shots = $$(".shot");
     const secs = $$("[data-s]");
+    const contactEl = el.querySelector<HTMLElement>("#contact")!;
     let lastY = 0;
     const onScroll = () => {
       const y = window.scrollY,
@@ -371,6 +453,10 @@ function Index() {
       if (y > lastY + 2 && y > 400) setNavHidden(true);
       else if (y < lastY - 2) setNavHidden(false);
       lastY = y;
+      setBarOn(
+        y > window.innerHeight * 0.8 &&
+          contactEl.getBoundingClientRect().top > window.innerHeight * 0.75,
+      );
       const pr = procEl.getBoundingClientRect(),
         pp = clamp((window.innerHeight * 0.8 - pr.top) / (window.innerHeight * 0.5));
       procEl.style.setProperty("--p", String(pp));
@@ -434,15 +520,33 @@ function Index() {
       <div className="ring" id="ring" aria-hidden="true" />
       <div className="dotc" id="dotc" aria-hidden="true" />
 
-      <nav className={`top glass${navHidden ? " hide" : ""}`} aria-label="Main">
+      <nav
+        className={`top glass${navHidden && !menuOpen ? " hide" : ""}${menuOpen ? " open" : ""}`}
+        aria-label="Main"
+      >
         <a className="logo" href="#top">
           <Logo id="lg1" />
           {site.name}
         </a>
-        <ul>
+        <button
+          type="button"
+          className="burger"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <i />
+          <i />
+        </button>
+        <ul id="menu">
           {navLinks.map(([href, label]) => (
             <li key={href}>
-              <a href={href} className={activeNav === href ? "on" : undefined}>
+              <a
+                href={href}
+                className={activeNav === href ? "on" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
                 {label}
               </a>
             </li>
@@ -479,6 +583,7 @@ function Index() {
               .
             </span>
           </h1>
+          <div className="orb" id="orb" aria-hidden="true" />
           <div className="hrow">
             <div className="hl hup" style={{ transitionDelay: "1.9s" }}>
               <div className="sys">
@@ -531,7 +636,7 @@ function Index() {
 
         <section id="stats" data-s="stats" className="stripsec">
           <div className="wrap">
-            <div className="strip" id="strip">
+            <Rail className="strip" id="strip" label="Product screens">
               <div className="shot glass">
                 <div className="sb">
                   <i />
@@ -594,7 +699,7 @@ function Index() {
                   <b>{strip.chat.capTitle}</b> {strip.chat.cap}
                 </p>
               </div>
-            </div>
+            </Rail>
             <p className="mut foot-note">{strip.footnote}</p>
             <p className="techl">{techLabel}</p>
             <div className="marq" aria-hidden="true">
@@ -610,7 +715,7 @@ function Index() {
         <section className="band" id="services" data-s="services">
           <div className="wrap">
             <SectionHead {...servicesIntro} />
-            <div className="svcg">
+            <Rail className="svcg" label="Services">
               {services.map((s) => (
                 <article className="svc glass rv" key={s.title}>
                   <div className="sv-top">
@@ -639,7 +744,7 @@ function Index() {
                   </div>
                 </article>
               ))}
-            </div>
+            </Rail>
           </div>
         </section>
 
@@ -664,7 +769,7 @@ function Index() {
         <section className="band" id="work" data-s="work">
           <div className="wrap">
             <SectionHead {...workIntro} />
-            <div className="stack">
+            <Rail className="stack" label="Projects">
               {systems.map((s, i) => (
                 <article className={`case glass wk ${i % 2 ? "fr" : "fl"}`} key={s.name}>
                   <div>
@@ -709,7 +814,7 @@ function Index() {
                   </div>
                 </article>
               ))}
-            </div>
+            </Rail>
           </div>
         </section>
 
@@ -757,7 +862,7 @@ function Index() {
                 </button>
               </div>
             </div>
-            <div className="tiers">
+            <Rail className="tiers" label="Pricing plans">
               {pricingTiers.map((t, i) => (
                 <article
                   className={`tier glass rv${t.featured ? " feat" : ""}`}
@@ -783,7 +888,7 @@ function Index() {
                   </a>
                 </article>
               ))}
-            </div>
+            </Rail>
           </div>
         </section>
 
@@ -931,6 +1036,29 @@ function Index() {
           </div>
         </section>
       </main>
+
+      <div className={`mbar${barOn && !menuOpen ? " on" : ""}`}>
+        <a className="btn pri" href="#contact">
+          Book a free audit <ArrowRight />
+        </a>
+        <a
+          className="btn wa"
+          href={site.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z" />
+          </svg>
+        </a>
+      </div>
 
       <footer data-s="foot">
         <div className="wrap">

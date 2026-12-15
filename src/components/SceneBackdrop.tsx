@@ -48,6 +48,7 @@ export function SceneBackdrop() {
     loadThree()
       .then((T: any) => {
         if (disposed) return;
+        const small = window.innerWidth <= 720;
         const R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
         R.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
         R.outputEncoding = T.sRGBEncoding;
@@ -95,7 +96,7 @@ export function SceneBackdrop() {
         });
 
         // Morphing blob.
-        const bg = new T.SphereGeometry(1.25, 160, 120);
+        const bg = new T.SphereGeometry(1.25, small ? 80 : 160, small ? 60 : 120);
         const bp = bg.attributes.position;
         const base = (bp.array as Float32Array).slice();
         G.add(
@@ -157,7 +158,7 @@ export function SceneBackdrop() {
         });
 
         // Star dust.
-        const N = 2200;
+        const N = small ? 900 : 2200;
         const pos = new Float32Array(N * 3);
         for (let i = 0; i < N; i++) {
           const r = 3.4 + Math.random() * 9,
@@ -205,11 +206,19 @@ export function SceneBackdrop() {
           ty = 0,
           half = 4,
           wide = true,
+          phone = false,
+          lw = 0,
+          lh = 0,
           vel = 0,
           ly = window.scrollY;
         const size = () => {
           const w = window.innerWidth,
             h = window.innerHeight;
+          // Phone address bars resize the window while scrolling; don't rebuild the canvas for that.
+          if (w <= 720 && w === lw && Math.abs(h - lh) < 160) return;
+          lw = w;
+          lh = h;
+          phone = w <= 720;
           R.setSize(w, h, false);
           C.aspect = w / h;
           C.updateProjectionMatrix();
@@ -226,9 +235,17 @@ export function SceneBackdrop() {
 
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const clk = new T.Clock();
+        const anchor = document.getElementById("orb");
         const loop = () => {
+          // On phones the object lives in its own gap in the hero and scrolls away with it.
+          const box = phone ? anchor?.getBoundingClientRect() : undefined;
+          if (box && box.bottom < -120) {
+            cv.style.opacity = "0";
+            if (!still && !document.hidden) raf = requestAnimationFrame(loop);
+            return;
+          }
           const t = clk.getElapsedTime();
-          const g = POSES[sceneState.name] ?? POSES["hero"]!;
+          const g = (box ? undefined : POSES[sceneState.name]) ?? POSES["hero"]!;
           (Object.keys(cur) as (keyof Pose)[]).forEach((k) => {
             cur[k] += (g[k] - cur[k]) * 0.045;
           });
@@ -253,9 +270,14 @@ export function SceneBackdrop() {
           G.rotation.x = ty * 0.4;
           G.position.set(wide ? cur.x * half * 2 : 0, cur.y * half + Math.sin(t * 0.8) * 0.08, 0);
           G.scale.setScalar(cur.s * (wide ? 0.78 : 0.6));
+          if (box) {
+            const mid = (box.top + box.height / 2) / (cv.clientHeight || window.innerHeight);
+            G.position.y = (0.5 - mid) * 2 * (half / C.aspect) + Math.sin(t * 0.8) * 0.05;
+            G.scale.setScalar(0.43 * Math.min(1, C.aspect / 0.46));
+          }
           dust.rotation.y = -t * 0.015 - sy * 0.0002;
           dust.position.y = sy * 0.0015;
-          cv.style.opacity = String(sceneState.ready ? (wide ? cur.o : cur.o * 0.45) : 0);
+          cv.style.opacity = String(sceneState.ready ? (wide || box ? cur.o : cur.o * 0.45) : 0);
           R.render(S, C);
           if (!still && !document.hidden) raf = requestAnimationFrame(loop);
         };
