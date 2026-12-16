@@ -18,9 +18,21 @@ export const site = {
   linkedinLabel: "linkedin.com/in/venkata-sai-penumudi",
   githubOrg: "https://github.com/FlexSprint",
   githubOrgLabel: "github.com/FlexSprint",
+  whatsappLabel: "Chat on WhatsApp",
+  whatsappNote: "Fastest reply, usually within a few hours (IST).",
   footerNote:
     "AI automations, live dashboards and custom web apps, built in clear, milestone-driven sprints.",
 };
+
+// Where the audit form sends leads. Paste one URL here, or set VITE_FORM_ENDPOINT
+// in the hosting dashboard (build-time variable). Supported:
+//   Formspree:  https://formspree.io/f/xxxxxxxx
+//   LeadPulse:  https://<your-api>.onrender.com/api/public/leads  (add the site's
+//               domain to the API's CORS_ORIGINS)
+//   Any endpoint that accepts a JSON POST and returns 2xx.
+// Left empty, the form falls back to WhatsApp / email with the brief pre-filled.
+export const formEndpoint: string =
+  (import.meta.env["VITE_FORM_ENDPOINT"] as string | undefined)?.trim() || "";
 
 export const heroFacts = [
   { label: "Free first call", value: "15 min" },
@@ -302,7 +314,7 @@ export const pricingTiers: PricingTier[] = [
   {
     badge: "Starter Sprint",
     name: "Automation or Dashboard",
-    priceUsd: "From $299",
+    priceUsd: "From $399",
     priceInr: "From ₹24,999",
     cadence: "Fix one slow, manual task",
     features: [
@@ -317,8 +329,8 @@ export const pricingTiers: PricingTier[] = [
   {
     badge: "Most popular",
     name: "Custom AI Web System",
-    priceUsd: "From $699",
-    priceInr: "From ₹54,999",
+    priceUsd: "From $899",
+    priceInr: "From ₹74,999",
     cadence: "Your own custom tool, built end to end",
     features: [
       "A portal or app designed around how your team works",
@@ -346,6 +358,23 @@ export const pricingTiers: PricingTier[] = [
     serviceValue: "AI Automations & Assistants",
   },
 ];
+
+export const included = [
+  "Fixed price agreed before work starts",
+  "Free 15-min workflow audit",
+  "You own the code and data",
+  "Tested before handover",
+  "Training and a simple guide",
+];
+
+export const carePlan = {
+  badge: "Optional add-on",
+  name: "Care Plan",
+  priceUsd: "$79",
+  priceInr: "₹4,999",
+  body: "After launch we keep it running: hosting checks, fixes, small updates and a monthly health report. Cancel any time.",
+  cta: "Ask about the Care Plan",
+};
 
 export const about = {
   eyebrow: "About FlexSprint",
@@ -390,7 +419,11 @@ export const faqs = [
   },
   {
     q: "How are projects priced?",
-    a: "Fixed milestones after a free 15-minute audit, from $299 (₹24,999) for focused automation or dashboard builds and from $699 (₹54,999) for a complete custom AI web system.",
+    a: "Fixed milestones after a free 15-minute audit, from $399 (₹24,999) for a focused automation or dashboard build and from $899 (₹74,999) for a complete custom AI web system. After launch, an optional Care Plan at $79/mo (₹4,999/mo) covers fixes, small updates and monitoring.",
+  },
+  {
+    q: "Do you work white-label for agencies?",
+    a: "Yes. Agencies can resell our builds under their own brand, at the same fixed prices, with no FlexSprint branding on anything their clients see.",
   },
 ];
 
@@ -401,5 +434,9 @@ export const contact = {
   body: "A quick audit of your current workflow, dashboard or CSV process, with zero commitment.",
   goalPlaceholder: "A workflow, reporting pipeline or web portal",
   submit: "Send audit request",
-  status: "Opening your email app with a pre-filled audit brief...",
+  sending: "Sending...",
+  sent: "Thanks! Your request is in. You will hear back within one business day.",
+  fallback:
+    "Your brief is ready. Send it on WhatsApp (fastest) or by email and we will reply within one business day.",
+  error: "Sorry, that did not go through. Please send your brief on WhatsApp or by email instead.",
 };

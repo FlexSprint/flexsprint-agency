@@ -33,6 +33,9 @@ import {
   faqIntro,
   faqs,
   contact,
+  carePlan,
+  included,
+  formEndpoint,
   type IconName,
   type System,
 } from "@/lib/site-content";
@@ -267,7 +270,10 @@ function Index() {
   const [ready, setReady] = useState(false);
   const [inr, setInr] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
-  const [sent, setSent] = useState(false);
+  const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "fallback" | "error">(
+    "idle",
+  );
+  const [brief, setBrief] = useState({ wa: site.whatsapp, mail: `mailto:${site.email}` });
   const [activeNav, setActiveNav] = useState("");
   const [navHidden, setNavHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -491,16 +497,59 @@ function Index() {
     };
   }, []);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const subject = encodeURIComponent(`[FlexSprint Audit] ${get("service")} — ${get("name")}`);
-    const body = encodeURIComponent(
-      `Hi Venkata Sai,\n\nName: ${get("name")}\nEmail: ${get("email")}\nWhat we need: ${get("service")}\n\nBottleneck:\n${get("goal")}\n`,
-    );
-    setSent(true);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    if (get("company_website")) return; // honeypot: bots fill hidden fields
+
+    const lead = {
+      name: get("name"),
+      email: get("email"),
+      phone: get("phone"),
+      service: get("service"),
+      goal: get("goal"),
+    };
+    const text = `Hi FlexSprint, I'd like a free 15-minute audit.\n\nName: ${lead.name}\nEmail: ${lead.email}${lead.phone ? `\nPhone/WhatsApp: ${lead.phone}` : ""}\nService: ${lead.service}\n\nWhat slows us down:\n${lead.goal || "-"}`;
+    const waBase = site.whatsapp.split("?")[0];
+    setBrief({
+      wa: `${waBase}?text=${encodeURIComponent(text)}`,
+      mail: `mailto:${site.email}?subject=${encodeURIComponent(`[FlexSprint Audit] ${lead.service} - ${lead.name}`)}&body=${encodeURIComponent(text)}`,
+    });
+
+    if (!formEndpoint) {
+      setFormState("fallback");
+      return;
+    }
+
+    setFormState("sending");
+    const isLeadPulse = formEndpoint.includes("/api/public/leads");
+    const payload = isLeadPulse
+      ? {
+          name: lead.name,
+          email: lead.email,
+          phone: lead.phone || "not given",
+          message: `[${lead.service}] ${lead.goal}`.slice(0, 5000),
+          source: "flexsprint-site",
+        }
+      : { ...lead, _subject: `FlexSprint audit request: ${lead.service} - ${lead.name}` };
+    try {
+      const res = await fetch(formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      // 409 from LeadPulse means this person already has an open request: still a success.
+      if (res.ok || (isLeadPulse && res.status === 409)) {
+        setFormState("sent");
+        form.reset();
+      } else {
+        setFormState("error");
+      }
+    } catch {
+      setFormState("error");
+    }
   };
 
   const letters = "FLEXSPRINT".split("");
@@ -865,33 +914,71 @@ function Index() {
                 </button>
               </div>
             </div>
-            <Rail className="tiers" label="Pricing plans">
-              {pricingTiers.map((t, i) => (
-                <article
-                  className={`tier glass rv${t.featured ? " feat" : ""}`}
-                  key={t.name}
-                  style={{ transitionDelay: `${i * 0.1}s` }}
-                >
-                  <span className="badge">{t.badge}</span>
-                  <h3>{t.name}</h3>
-                  <div className="price" key={inr ? "inr" : "usd"}>
-                    {inr ? t.priceInr : t.priceUsd}
-                  </div>
-                  <div className="mut">{t.cadence}</div>
+            <div className="pgrid">
+              <aside className="pside">
+                <div className="inc glass rv">
+                  <h4>Every plan includes</h4>
                   <ul>
-                    {t.features.map((f) => (
-                      <li key={f}>
+                    {included.map((x) => (
+                      <li key={x}>
                         <Check />
-                        {f}
+                        {x}
                       </li>
                     ))}
                   </ul>
-                  <a className={`btn${t.featured ? "" : " gh"}`} href="#contact">
-                    {t.cta}
+                </div>
+                <div className="care glass rv">
+                  <span className="badge">{carePlan.badge}</span>
+                  <h3>{carePlan.name}</h3>
+                  <div className="cp">
+                    <b>{inr ? carePlan.priceInr : carePlan.priceUsd}</b>
+                    <span>/ month</span>
+                  </div>
+                  <p>{carePlan.body}</p>
+                  <a className="btn gh" href="#contact">
+                    {carePlan.cta}
                   </a>
-                </article>
-              ))}
-            </Rail>
+                </div>
+              </aside>
+              <div className="pmain">
+                <Rail className="tiers" label="Pricing plans">
+                  {pricingTiers.map((t, i) => (
+                    <article
+                      className={`tier glass rv${t.featured ? " feat" : ""}`}
+                      key={t.name}
+                      style={{ transitionDelay: `${i * 0.1}s` }}
+                    >
+                      <div className="t-head">
+                        <span className="badge">{t.badge}</span>
+                        <h3>{t.name}</h3>
+                        <div className="mut">{t.cadence}</div>
+                      </div>
+                      <div className={`t-price${t.priceUsd.startsWith("From") ? "" : " q"}`}>
+                        <div className="price" key={inr ? "inr" : "usd"}>
+                          {inr ? t.priceInr : t.priceUsd}
+                        </div>
+                        <span className="once">
+                          {t.priceUsd.startsWith("From")
+                            ? "one-time, fixed price"
+                            : "scoped after your audit"}
+                        </span>
+                      </div>
+                      <ul>
+                        {t.features.map((f) => (
+                          <li key={f}>
+                            <Check />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                      <a className={`btn${t.featured ? "" : " gh"}`} href="#contact">
+                        {t.cta}
+                      </a>
+                    </article>
+                  ))}
+                </Rail>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -952,6 +1039,19 @@ function Index() {
                 <span className="kick">{contact.eyebrow}</span>
                 <Split text={contact.title} accent={contact.accent} />
                 <p className="lede">{contact.body}</p>
+                <a className="btn wa-cta" href={site.whatsapp} target="_blank" rel="noreferrer">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z" />
+                  </svg>
+                  {site.whatsappLabel}
+                </a>
+                <p className="wa-note">{site.whatsappNote}</p>
                 <div className="direct">
                   <a href={`mailto:${site.email}`}>
                     <svg
@@ -1012,6 +1112,24 @@ function Index() {
                   </label>
                 </div>
                 <label>
+                  WhatsApp or phone (optional)
+                  <input
+                    id="fp"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={32}
+                    placeholder="+1 555 010 0000"
+                  />
+                </label>
+                <input
+                  className="hp"
+                  name="company_website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+                <label>
                   Service
                   <select id="fs" name="service">
                     {services.map((s) => (
@@ -1028,12 +1146,28 @@ function Index() {
                     maxLength={2000}
                   />
                 </label>
-                <button className="btn pri" type="submit">
-                  {contact.submit} <ArrowRight />
+                <button className="btn pri" type="submit" disabled={formState === "sending"}>
+                  {formState === "sending" ? contact.sending : contact.submit} <ArrowRight />
                 </button>
-                <p className="note" role="status">
-                  {sent ? contact.status : ""}
+                <p className={`note${formState === "error" ? " err" : ""}`} role="status">
+                  {formState === "sent"
+                    ? contact.sent
+                    : formState === "fallback"
+                      ? contact.fallback
+                      : formState === "error"
+                        ? contact.error
+                        : ""}
                 </p>
+                {(formState === "fallback" || formState === "error") && (
+                  <div className="alt">
+                    <a className="btn wa-cta" href={brief.wa} target="_blank" rel="noreferrer">
+                      Send on WhatsApp
+                    </a>
+                    <a className="btn gh" href={brief.mail}>
+                      Send by email
+                    </a>
+                  </div>
+                )}
               </form>
             </div>
           </div>
