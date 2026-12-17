@@ -32,7 +32,8 @@ export const site = {
 //   Any endpoint that accepts a JSON POST and returns 2xx.
 // Left empty, the form falls back to WhatsApp / email with the brief pre-filled.
 export const formEndpoint: string =
-  (import.meta.env["VITE_FORM_ENDPOINT"] as string | undefined)?.trim() || "";
+  (import.meta.env["VITE_FORM_ENDPOINT"] as string | undefined)?.trim() ||
+  "https://formspree.io/f/xdezlobz";
 
 export const heroFacts = [
   { label: "Free first call", value: "15 min" },
@@ -163,6 +164,34 @@ export const services: Service[] = [
       "What you approve is exactly what gets built",
     ],
     bestFor: "SaaS products and internal tools",
+  },
+  {
+    icon: "chat",
+    tag: "WhatsApp",
+    title: "WhatsApp Assistant",
+    hook: "Reply to every customer in a minute, day or night.",
+    body: "A WhatsApp assistant answers common questions, collects customer details and books appointments, then hands tricky chats to you.",
+    gets: [
+      "Instant answers to common questions",
+      "Customer details saved automatically",
+      "Appointment and enquiry booking",
+      "Hand-off to you when a person is needed",
+    ],
+    bestFor: "Clinics, salons, shops and local services",
+  },
+  {
+    icon: "code",
+    tag: "Website",
+    title: "Website Rebuild",
+    hook: "Turn an outdated site into one that brings enquiries.",
+    body: "We rebuild your current site so it loads fast, looks right on phones and makes it obvious how to contact you.",
+    gets: [
+      "Clear, modern design on every screen size",
+      "Fast loading and basic search visibility",
+      "Contact form and WhatsApp button",
+      "Fixed price and a launch date up front",
+    ],
+    bestFor: "Businesses with an old or slow website",
   },
 ];
 
@@ -420,6 +449,10 @@ export const faqs = [
   {
     q: "How are projects priced?",
     a: "Fixed milestones after a free 15-minute audit, from $399 (₹24,999) for a focused automation or dashboard build and from $899 (₹74,999) for a complete custom AI web system. After launch, an optional Care Plan at $79/mo (₹4,999/mo) covers fixes, small updates and monitoring.",
+  },
+  {
+    q: "How do payments work?",
+    a: "A 50% deposit starts the project and the remaining 50% is due when you approve the finished work, before final handover. You can pay by card, bank transfer or UPI.",
   },
   {
     q: "Do you work white-label for agencies?",
