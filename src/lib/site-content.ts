@@ -10,10 +10,10 @@ export const site = {
   founder: "Penumudi Venkata Sai",
   location: "Andhra Pradesh, India · Remote worldwide",
   email: "flexsprint.studio@gmail.com",
-  phone: "+91 7993989966",
-  phoneHref: "tel:+917993989966",
+  phone: "+91 7009269279",
+  phoneHref: "tel:+917009269279",
   whatsapp:
-    "https://wa.me/917993989966?text=Hi%20FlexSprint%2C%20I%27d%20like%20a%20free%2015-minute%20audit.",
+    "https://wa.me/917009269279?text=Hi%20FlexSprint%2C%20I%27d%20like%20a%20free%2015-minute%20audit.",
   linkedin: "https://www.linkedin.com/in/venkata-sai-penumudi/",
   linkedinLabel: "linkedin.com/in/venkata-sai-penumudi",
   githubOrg: "https://github.com/FlexSprint",
