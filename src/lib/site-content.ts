@@ -9,7 +9,7 @@ export const site = {
   liveSystemsLabel: "3 live systems you can try today",
   founder: "Penumudi Venkata Sai",
   location: "Andhra Pradesh, India · Remote worldwide",
-  email: "penumudivenkatasai3107@gmail.com",
+  email: "flexsprint.studio@gmail.com",
   phone: "+91 7993989966",
   phoneHref: "tel:+917993989966",
   whatsapp:
