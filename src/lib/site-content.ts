@@ -1,5 +1,8 @@
 // All site copy, links and figures live here; pages only render it.
 
+// The live address, used for link previews. Change it when the custom domain goes live.
+export const siteUrl = "https://flexsprint-agency.onrender.com";
+
 export const site = {
   name: "FlexSprint",
   descriptor: "AI automation & web development agency",
@@ -436,7 +439,7 @@ export const faqs = [
   },
   {
     q: "What services does FlexSprint provide?",
-    a: "Four core services: AI automations and assistants, data analysis and live dashboards, custom web apps and client portals, and easy-to-use dashboard and app design.",
+    a: "Six services: AI automations and assistants, data analysis and live dashboards, custom web apps and client portals, easy-to-use dashboard and app design, WhatsApp assistants, and website rebuilds.",
   },
   {
     q: "Can you automate our messy Excel or CSV spreadsheets?",

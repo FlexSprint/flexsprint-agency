@@ -13,6 +13,7 @@ import { SceneBackdrop } from "@/components/SceneBackdrop";
 import { sceneState } from "@/lib/scene-state";
 import {
   site,
+  siteUrl,
   heroFacts,
   heroChips,
   strip,
@@ -52,7 +53,13 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${siteUrl}/` },
+      { property: "og:image", content: `${siteUrl}/og-image.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "FlexSprint, AI automation and web development agency" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${siteUrl}/og-image.png` },
     ],
   }),
   component: Index,
@@ -302,13 +309,14 @@ function Index() {
       setReady(true);
       return;
     }
-    let p = 0;
+    // Timed by the clock, not by step count, so a busy phone does not stretch it.
+    const t0 = performance.now();
     let t = 0;
     const step = () => {
-      p = Math.min(100, p + Math.max(1.2, (100 - p) * 0.09));
+      const p = Math.min(100, ((performance.now() - t0) / 350) * 100);
       setPct(p);
       if (p < 100) t = window.setTimeout(step, 26);
-      else t = window.setTimeout(() => setReady(true), 250);
+      else setReady(true);
     };
     step();
     return () => window.clearTimeout(t);
@@ -609,7 +617,7 @@ function Index() {
       <main>
         <header className="hero" id="top" data-s="hero">
           <div className="gridbg" aria-hidden="true" />
-          <span className="pill glass hup" style={{ transitionDelay: "1.2s" }}>
+          <span className="pill glass hup" style={{ transitionDelay: "0.25s" }}>
             <i className="ping" />
             {site.descriptor}
           </span>
@@ -619,7 +627,7 @@ function Index() {
                 key={i}
                 aria-hidden="true"
                 className={`ch${ready ? " in" : ""}`}
-                style={{ transitionDelay: `${0.8 + i * 0.06}s` }}
+                style={{ transitionDelay: `${0.1 + i * 0.03}s` }}
               >
                 {c}
               </span>
@@ -627,14 +635,14 @@ function Index() {
             <span
               aria-hidden="true"
               className={`ch dotp${ready ? " in" : ""}`}
-              style={{ transitionDelay: "1.5s" }}
+              style={{ transitionDelay: "0.4s" }}
             >
               .
             </span>
           </h1>
           <div className="orb" id="orb" aria-hidden="true" />
           <div className="hrow">
-            <div className="hl hup" style={{ transitionDelay: "1.9s" }}>
+            <div className="hl hup" style={{ transitionDelay: "0.2s" }}>
               <div className="sys">
                 {heroChips.map((n) => (
                   <span className="ic" key={n}>
@@ -655,7 +663,7 @@ function Index() {
                 </a>
               </div>
             </div>
-            <div className="hr hup" style={{ transitionDelay: "2.05s" }}>
+            <div className="hr hup" style={{ transitionDelay: "0.3s" }}>
               <ul className="mini">
                 {heroFacts.map((f) => (
                   <li key={f.label}>
