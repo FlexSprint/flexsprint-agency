@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home Cleaning | Sample website</title>
+<style>
+:root{--ink:#14312b;--green:#1f6f5c;--mint:#e4f2ec;--sun:#ffc94a;--paper:#fbfaf6;--muted:#55706a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:18px}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:28px}
+h3{font-size:1.25rem;margin-bottom:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sample{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:6px 12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.logo{font:700 1.3rem Georgia,serif}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--green);color:#fff!important;border:0;border-radius:40px;padding:13px 26px;font:600 1rem "Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--sun);color:var(--ink)!important}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:72px}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:28px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero svg{width:100%;height:auto}
+section{padding:68px 0}
+.tint{background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 6px 24px rgba(20,49,43,.07)}
+.card p{color:var(--muted)}
+.price{display:block;margin-top:14px;font-weight:700;color:var(--green)}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);margin-bottom:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}
+label{display:grid;gap:5px;font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #c5d9d2;border-radius:10px;background:#fff;width:100%}
+.full{grid-column:1/-1}
+footer{background:var(--ink);color:#cfe3dc;padding:36px 0;margin-top:40px}
+footer a{color:var(--sun)}
+.callbar{display:none}
+@media(max-width:760px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  form{grid-template-columns:1fr}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:10px;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+  .callbar .btn{text-align:center}
+  footer{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+<div class="sample">Sample design: example names, prices and details</div>
+<header class="wrap">
+  <div class="logo" data-name></div>
+  <nav><a href="#services">Services</a><a href="#how">How it works</a><a class="btn" href="#quote">Free quote</a></nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>A spotless home in <span data-area></span>, without lifting a finger</h1>
+    <p>Friendly, reliable cleaners for homes and rentals. Tell us what you need and get a clear price before we start.</p>
+    <div class="actions"><a class="btn alt" href="#quote">Get a free quote</a><a class="btn" data-call>Call <span data-phone></span></a></div>
+  </div>
+  <svg viewBox="0 0 400 360" role="img" aria-label="Illustration of a clean, bright house">
+    <circle cx="200" cy="180" r="175" fill="#e4f2ec"/>
+    <path d="M70 170 200 70l130 100z" fill="#1f6f5c"/>
+    <rect x="95" y="165" width="210" height="135" rx="6" fill="#fff"/>
+    <rect x="175" y="220" width="50" height="80" rx="24" fill="#14312b"/>
+    <g fill="#ffc94a"><rect x="115" y="195" width="42" height="42" rx="6"/><rect x="243" y="195" width="42" height="42" rx="6"/>
+    <path d="M330 55l8 22 22 8-22 8-8 22-8-22-22-8 22-8zM62 90l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+    <rect x="70" y="298" width="260" height="8" rx="4" fill="#14312b"/>
+  </svg>
+</div>
+
+<section id="services" class="tint"><div class="wrap">
+  <h2>What we clean</h2>
+  <div class="grid">
+    <div class="card"><h3>Regular cleaning</h3><p>Weekly or fortnightly visits for kitchens, bathrooms, floors and dusting.</p><span class="price" data-price="18">per hour</span></div>
+    <div class="card"><h3>Deep cleaning</h3><p>Inside appliances, limescale, skirting boards and all the forgotten corners.</p><span class="price" data-price="120">fixed price</span></div>
+    <div class="card"><h3>End of tenancy</h3><p>A full clean before you hand back the keys or welcome new tenants.</p><span class="price" data-price="160">fixed price</span></div>
+    <div class="card"><h3>Carpets and sofas</h3><p>Stain and odour treatment for carpets, rugs and upholstery.</p><span class="price" data-price="45">per room</span></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="step"><b>1</b><h3>Send your details</h3><p>Use the form or call. It takes about a minute.</p></div>
+    <div class="step"><b>2</b><h3>Get your price</h3><p>We reply with a quote and the times we have free.</p></div>
+    <div class="step"><b>3</b><h3>Relax</h3><p>We arrive with our supplies and leave your home fresh.</p></div>
+  </div>
+</div></section>
+
+<section id="quote" class="tint"><div class="wrap">
+  <h2>Get a free quote</h2>
+  <form id="f">
+    <label>Your name<input name="who" required autocomplete="name"></label>
+    <label>Postcode or suburb<input name="where" required></label>
+    <label class="full">Service<select name="service"><option>Regular cleaning</option><option>Deep cleaning</option><option>End of tenancy</option><option>Carpets and sofas</option></select></label>
+    <label class="full">Anything we should know?<textarea name="note" rows="3"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Send on WhatsApp</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <strong data-name></strong><br>Serving <span data-area></span> and nearby · <a data-call><span data-phone></span></a>
+</div></footer>
+
+<div class="callbar"><a class="btn" data-call>Call now</a><a class="btn alt" href="#quote">Free quote</a></div>
+
+<script>
+// Change these for each client, or add them to the link:
+// index.html?name=ABC%20Cleaning&area=Bolton&phone=%2B44%207700%20900123
+const defaults = { name: "Sparrow & Sage Cleaning", area: "your town", phone: "+44 7700 900123", currency: "£" };
+const params = new URLSearchParams(location.search);
+const c = {};
+for (const key in defaults) c[key] = params.get(key) || defaults[key];
+const digits = c.phone.replace(/\D/g, "");
+
+for (const key of ["name", "area", "phone"])
+  document.querySelectorAll(`[data-${key}]`).forEach(el => el.textContent = c[key]);
+document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+" + digits);
+document.querySelectorAll("[data-price]").forEach(el =>
+  el.textContent = `From ${c.currency}${el.dataset.price} ${el.textContent}`);
+document.title = c.name + " | Sample website";
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const msg = `Hi ${c.name}, I'd like a quote.\nName: ${d.get("who")}\nArea: ${d.get("where")}\nService: ${d.get("service")}\n${d.get("note")}`;
+  window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
