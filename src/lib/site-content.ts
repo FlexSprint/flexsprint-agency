@@ -476,3 +476,62 @@ export const contact = {
     "Your brief is ready. Send it on WhatsApp (fastest) or by email and we will reply within one business day.",
   error: "Sorry, that did not go through. Please send your brief on WhatsApp or by email instead.",
 };
+
+export const privacy = {
+  title: "Privacy policy",
+  updated: "18 December 2026",
+  intro:
+    "This page explains what personal details FlexSprint collects, why, and what you can ask us to do with them. FlexSprint is run by Penumudi Venkata Sai from Andhra Pradesh, India.",
+  sections: [
+    {
+      heading: "What we collect",
+      body: [
+        "When you send the audit form: your name, email, the service you picked, and your phone number and message if you add them.",
+        "When you email or WhatsApp us: your contact details and what you write.",
+        "If we contacted you first: your business name, phone number and public details such as ratings, taken from public listings like Google Maps.",
+      ],
+    },
+    {
+      heading: "Why we use it",
+      body: [
+        "To reply to you, prepare a quote, and do the work you ask for.",
+        "To offer our services to businesses that may find them useful. If you say no, we stop contacting you.",
+        "We do not sell your details.",
+      ],
+    },
+    {
+      heading: "Our legal reasons",
+      body: [
+        "Where UK or EU data law applies, we use your details to take steps you asked for before a contract, to carry out a contract, or for our legitimate interest in running and promoting a small business.",
+      ],
+    },
+    {
+      heading: "Who else handles it",
+      body: [
+        "Formspree receives the form and sends it to our Gmail inbox, which is run by Google.",
+        "WhatsApp handles messages you send us there.",
+        "Render hosts this website, and Google Fonts supplies its fonts. Like most web services, they receive technical details such as your IP address.",
+        "These companies may store data outside your country, including in the United States. We read and reply to messages from India.",
+      ],
+    },
+    {
+      heading: "Cookies",
+      body: ["We do not use advertising or analytics cookies on this website."],
+    },
+    {
+      heading: "How long we keep it",
+      body: [
+        "Only as long as we need it to reply, work with you, or meet legal and tax duties. You can ask us to delete it sooner.",
+      ],
+    },
+    {
+      heading: "Your choices",
+      body: [
+        "You can ask to see, correct or delete your details, or tell us to stop contacting you. Email us and we will reply within one month.",
+        "If you are unhappy with our answer, you can complain to your local privacy regulator, such as the ICO in the UK or the OAIC in Australia.",
+      ],
+    },
+  ],
+  contactLabel: "Questions or requests",
+  formNote: "We only use your details to reply to you.",
+};

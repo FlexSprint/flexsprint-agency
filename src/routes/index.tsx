@@ -37,6 +37,7 @@ import {
   carePlan,
   included,
   formEndpoint,
+  privacy,
   type IconName,
   type System,
 } from "@/lib/site-content";
@@ -1157,6 +1158,9 @@ function Index() {
                 <button className="btn pri" type="submit" disabled={formState === "sending"}>
                   {formState === "sending" ? contact.sending : contact.submit} <ArrowRight />
                 </button>
+                <p className="pnote">
+                  {privacy.formNote} <a href="/privacy">{privacy.title}</a>
+                </p>
                 <p className={`note${formState === "error" ? " err" : ""}`} role="status">
                   {formState === "sent"
                     ? contact.sent
@@ -1254,6 +1258,7 @@ function Index() {
           </div>
           <div className="frow">
             <span>© {new Date().getFullYear()} FlexSprint. All rights reserved.</span>
+            <a href="/privacy">Privacy</a>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>
