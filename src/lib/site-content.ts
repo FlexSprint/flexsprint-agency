@@ -308,7 +308,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     cta: "Scope custom system",
     serviceValue: "Custom Web Tools",
-    badge: "Most popular",
+    badge: "Best value",
   },
   {
     name: "Full Operations Suite",
