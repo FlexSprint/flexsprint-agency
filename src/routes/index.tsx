@@ -63,6 +63,18 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: `${siteUrl}/og-image.png` },
     ],
+    // Tells Google to show "FlexSprint" as the site name instead of the web address.
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: site.name,
+          url: `${siteUrl}/`,
+        }),
+      },
+    ],
   }),
   component: Index,
 });
