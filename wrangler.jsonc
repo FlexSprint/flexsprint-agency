@@ -1,0 +1,4 @@
+{
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "flexsprint-agency",
+}

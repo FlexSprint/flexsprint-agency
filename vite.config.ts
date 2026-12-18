@@ -14,5 +14,12 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // On Cloudflare only: build these pages ahead of time so they are served as plain files.
+    // Its free plan allows too little CPU time per request to render them live. Add new pages here.
+    // Other hosts skip this; the node-server build hangs while prerendering.
+    ...(process.env["WORKERS_CI"] === "1" && {
+      pages: [{ path: "/" }, { path: "/privacy" }],
+      prerender: { enabled: true, crawlLinks: false },
+    }),
   },
 });
