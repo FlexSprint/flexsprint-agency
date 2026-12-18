@@ -44,7 +44,8 @@ export const heroFacts = [
   { label: "Code ownership", value: "100% yours" },
 ];
 
-export type IconName = "zap" | "chart" | "code" | "spark" | "chat";
+export type IconName =
+  "zap" | "chart" | "code" | "spark" | "chat" | "bars" | "bubble" | "globe" | "screen";
 
 export const heroChips: IconName[] = ["zap", "chart", "chat"];
 
@@ -98,7 +99,7 @@ export const servicesIntro = {
   eyebrow: "Services",
   title: "What we build",
   accent: "for your business.",
-  body: "Choose one to ask about it. The first 15-minute call is free.",
+  body: "Pick the problem you want solved. Every project starts with a free 15-minute call and a fixed quote.",
 };
 
 export type Service = { icon: IconName; title: string; body: string };
@@ -107,32 +108,32 @@ export const services: Service[] = [
   {
     icon: "zap",
     title: "AI Automations & Assistants",
-    body: "Drafts replies and follows up on enquiries.",
+    body: "Every enquiry captured, answered and followed up automatically.",
   },
   {
-    icon: "chart",
-    title: "Data Analysis & Live Dashboards",
-    body: "Turns your Excel files into one live report.",
+    icon: "bars",
+    title: "Live Dashboards",
+    body: "Stop rebuilding the same report every week. Upload once and see it live.",
   },
   {
-    icon: "code",
-    title: "Custom Web Development",
-    body: "Client portals and admin tools for your team.",
-  },
-  {
-    icon: "spark",
-    title: "Web App & Dashboard UI/UX",
-    body: "Clear, easy screens for your software.",
-  },
-  {
-    icon: "chat",
+    icon: "bubble",
     title: "WhatsApp Assistant",
-    body: "Answers customers and takes bookings.",
+    body: "Answers questions, collects details and books appointments, day or night.",
+  },
+  {
+    icon: "globe",
+    title: "Website Rebuild",
+    body: "Turn an outdated site into one that loads fast and brings enquiries.",
   },
   {
     icon: "code",
-    title: "Website Rebuild",
-    body: "A faster site that works well on phones.",
+    title: "Custom Web Tools",
+    body: "Client portals and admin panels, built for you and handed over fully.",
+  },
+  {
+    icon: "screen",
+    title: "App & Dashboard Design",
+    body: "Clean, easy screens, so what you approve is exactly what gets built.",
   },
 ];
 
@@ -267,79 +268,76 @@ export const pricingIntro = {
   eyebrow: "Pricing",
   title: "Clear scopes.",
   accent: "No surprise retainers.",
-  body: "Every engagement starts with a free 15-minute workflow audit, so you know the milestones and investment before we build.",
+  body: "Every project starts with a free 15-minute audit, so you know the cost before we build.",
 };
 
 export type PricingTier = {
   name: string;
   priceUsd: string;
   priceInr: string;
-  cadence: string;
+  note: string;
   features: string[];
   cta: string;
   serviceValue: string;
-  featured?: boolean;
+  badge?: string;
 };
 
 export const pricingTiers: PricingTier[] = [
   {
-    name: "Automation or Dashboard",
+    name: "Starter Sprint",
     priceUsd: "From $399",
     priceInr: "From ₹24,999",
-    cadence: "Fix one slow, manual task",
+    note: "one-time, fixed price",
     features: [
-      "One time-wasting task automated, or one live dashboard",
-      "Hours back every week on reports or follow-ups",
-      "Your existing spreadsheets and tools connected, no rework",
+      "One slow task automated, or one live dashboard",
+      "Your existing spreadsheets and tools connected",
       "A walkthrough and simple guide for your team",
     ],
-    cta: "Ask about this",
-    serviceValue: "Data Analysis & Live Dashboards",
+    cta: "Scope starter build",
+    serviceValue: "Live Dashboards",
   },
   {
     name: "Custom AI Web System",
     priceUsd: "From $899",
     priceInr: "From ₹74,999",
-    cadence: "Your own custom tool, built end to end",
+    note: "one-time, fixed price",
     features: [
-      "A portal or app designed around how your team works",
-      "AI assistant that answers and drafts replies for you",
-      "Admin controls so you manage users and data yourself",
-      "You own everything: the code, the data, no lock-in",
+      "A portal or app built around your workflow",
+      "An assistant that answers and drafts replies",
+      "You own everything: the code, the data, no lock‑in",
     ],
-    cta: "Ask about this",
-    serviceValue: "Custom Web Development",
-    featured: true,
+    cta: "Scope custom system",
+    serviceValue: "Custom Web Tools",
+    badge: "Most popular",
   },
   {
     name: "Full Operations Suite",
     priceUsd: "Custom quote",
     priceInr: "Custom quote",
-    cadence: "For teams running several processes",
+    note: "scoped after your audit",
     features: [
-      "Leads, reports and support handled in one place",
+      "Leads, reports and support in one place",
       "Connects to the tools you already pay for",
-      "Delivered in clear phases with a date for each",
-      "Team training and a full handover session",
+      "Delivered in clear phases, with a date for each",
     ],
-    cta: "Ask for a quote",
+    cta: "Request custom quote",
     serviceValue: "AI Automations & Assistants",
   },
 ];
 
 export const included = [
-  "Fixed price agreed before work starts",
-  "Free 15-min workflow audit",
+  "Fixed price before work starts",
+  "Free 15-min audit",
   "You own the code and data",
   "Tested before handover",
   "Training and a simple guide",
 ];
 
 export const carePlan = {
-  name: "Care Plan",
-  priceUsd: "$79",
-  priceInr: "₹4,999",
-  body: "After launch we keep it running: hosting checks, fixes, small updates and a monthly health report. Cancel any time.",
+  name: "Optional Care Plan",
+  priceUsd: "$79 / month",
+  priceInr: "₹4,999 / month",
+  body: "Fixes, small updates and monitoring after launch. Cancel any time.",
   cta: "Ask about the Care Plan",
 };
 

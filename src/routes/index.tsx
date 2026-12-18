@@ -80,6 +80,20 @@ const iconPaths: Record<IconName, ReactNode> = {
   code: <path d="m8 6-6 6 6 6M16 6l6 6-6 6" />,
   spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2" />,
   chat: <path d="M4 5h16v11H8l-4 4z" />,
+  bars: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  bubble: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </>
+  ),
+  screen: (
+    <>
+      <rect x="3" y="4" width="18" height="14" rx="2" />
+      <path d="M8 21h8M12 18v3" />
+    </>
+  ),
 };
 const Icon = ({ name }: { name: IconName }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -126,19 +140,6 @@ const Logo = ({ id }: { id: string }) => (
     <path d="M10 23V9h12M10 16h9" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />
   </svg>
 );
-
-function Ticks({ items }: { items: string[] }) {
-  return (
-    <ul className="ticks">
-      {items.map((x) => (
-        <li key={x}>
-          <Check />
-          {x}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /** Heading whose words rise out of a mask when scrolled into view; `accent` words are muted. */
 function Split({ text, accent }: { text: string; accent?: string }) {
@@ -785,15 +786,14 @@ function Index() {
             <ul className="sgrid rv">
               {services.map((s) => (
                 <li key={s.title}>
-                  <a href="#contact" onClick={() => setService(s.title)}>
+                  <a className="glass" href="#contact" onClick={() => setService(s.title)}>
                     <span className="ic">
                       <Icon name={s.icon} />
                     </span>
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                    <svg className="go" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="2" />
-                    </svg>
+                    <div>
+                      <h3>{s.title}</h3>
+                      <p>{s.body}</p>
+                    </div>
                   </a>
                 </li>
               ))}
@@ -919,24 +919,25 @@ function Index() {
                 </button>
               </div>
             </div>
-            <Rail className="plans" label="Pricing plans">
+            <div className="plans">
               {pricingTiers.map((t) => (
-                <article className={`plan glass rv${t.featured ? " feat" : ""}`} key={t.name}>
-                  <div>
-                    <h3>{t.name}</h3>
-                    <div className="mut">{t.cadence}</div>
-                  </div>
-                  <div>
-                    <div className="amount">{inr ? t.priceInr : t.priceUsd}</div>
-                    <div className="mut">
-                      {t.priceUsd.startsWith("From")
-                        ? "one-time, fixed price"
-                        : "agreed after your free call"}
-                    </div>
-                  </div>
-                  <Ticks items={t.features} />
+                <article className={`plan glass rv${t.badge ? " feat" : ""}`} key={t.name}>
+                  {t.badge && <span className="badge">{t.badge}</span>}
+                  <h3>{t.name}</h3>
+                  <div className="amount">{inr ? t.priceInr : t.priceUsd}</div>
+                  <div className="terms">{t.note}</div>
+                  <ul>
+                    {t.features.map((f) => (
+                      <li key={f}>
+                        <span className="tick">
+                          <Check w={3} />
+                        </span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
                   <a
-                    className={`btn ${t.featured ? "pri" : "gh"}`}
+                    className={`btn ${t.badge ? "pri" : "gh"}`}
                     href="#contact"
                     onClick={() => setService(t.serviceValue)}
                   >
@@ -944,21 +945,26 @@ function Index() {
                   </a>
                 </article>
               ))}
-            </Rail>
-            <div className="extra glass rv">
-              <div>
-                <h3>Every plan includes</h3>
-                <Ticks items={included} />
-              </div>
-              <div>
-                <h3>
-                  {carePlan.name} (optional): {inr ? carePlan.priceInr : carePlan.priceUsd} a month
-                </h3>
-                <p>{carePlan.body}</p>
-                <p>
-                  <a href="#contact">{carePlan.cta}</a>
-                </p>
-              </div>
+            </div>
+            <div className="incl glass rv">
+              <h3>Every plan includes</h3>
+              <ul>
+                {included.map((x) => (
+                  <li key={x}>
+                    <Check />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="care rv">
+              <p>
+                <b>{carePlan.name}:</b> {inr ? carePlan.priceInr : carePlan.priceUsd}.{" "}
+                {carePlan.body}
+              </p>
+              <a className="btn gh" href="#contact">
+                {carePlan.cta}
+              </a>
             </div>
           </div>
         </section>
