@@ -98,7 +98,7 @@ export const servicesIntro = {
   eyebrow: "Services",
   title: "What we build",
   accent: "for your business.",
-  body: "Pick one to ask about it. Every project starts with a free 15-minute call and a fixed quote.",
+  body: "Choose one to ask about it. The first 15-minute call is free.",
 };
 
 export type Service = { icon: IconName; title: string; body: string };
@@ -107,32 +107,32 @@ export const services: Service[] = [
   {
     icon: "zap",
     title: "AI Automations & Assistants",
-    body: "Every enquiry is captured, gets a drafted reply for you to approve, and is followed up on time.",
+    body: "Drafts replies and follows up on enquiries.",
   },
   {
     icon: "chart",
     title: "Data Analysis & Live Dashboards",
-    body: "Your Excel or CSV files become one live dashboard, so nobody rebuilds the same report each week.",
+    body: "Turns your Excel files into one live report.",
   },
   {
     icon: "code",
     title: "Custom Web Development",
-    body: "Client portals, admin panels and first versions of new products, handed over fully to you.",
+    body: "Client portals and admin tools for your team.",
   },
   {
     icon: "spark",
     title: "Web App & Dashboard UI/UX",
-    body: "Clear, easy screens for software you have or are planning, built straight into code.",
+    body: "Clear, easy screens for your software.",
   },
   {
     icon: "chat",
     title: "WhatsApp Assistant",
-    body: "Answers common questions, takes customer details and bookings, and passes tricky chats to you.",
+    body: "Answers customers and takes bookings.",
   },
   {
     icon: "code",
     title: "Website Rebuild",
-    body: "A faster, clearer site that looks right on phones, with a contact form and WhatsApp button.",
+    body: "A faster site that works well on phones.",
   },
 ];
 

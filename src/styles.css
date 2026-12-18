@@ -3044,56 +3044,10 @@ footer {
   font-size: 14px;
 }
 
-/* ================= Services: one compact panel ================= */
+/* ================= Services and prices: spacing ================= */
 #services,
 #pricing {
   padding-block: clamp(64px, 8vw, 110px);
-}
-.sgrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--line);
-}
-.sgrid li {
-  display: flex;
-  background: #0d0b1c;
-}
-.sgrid a {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 6px 14px;
-  align-content: start;
-  width: 100%;
-  padding: 26px 24px;
-  transition: background 0.3s;
-}
-.sgrid a:hover {
-  background: rgba(124, 92, 255, 0.12);
-}
-.sgrid a:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -4px;
-  border-radius: 12px;
-}
-.sgrid h3 {
-  align-self: center;
-  font:
-    700 18px/1.25 "Sora",
-    sans-serif;
-  letter-spacing: -0.02em;
-}
-.sgrid p {
-  grid-column: 2;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #c4c1df;
 }
 
 /* ================= Prices: three plans side by side ================= */
@@ -3192,22 +3146,11 @@ footer {
   }
 }
 @media (max-width: 980px) {
-  .sgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .extra {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 620px) {
-  .sgrid {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 28px;
-    border-radius: 20px;
-  }
-  .sgrid a {
-    padding: 18px;
-  }
   .plan,
   .extra {
     padding: 22px;
@@ -3224,5 +3167,77 @@ footer {
   }
   .amount {
     font-size: 22px;
+  }
+}
+
+/* ================= Services: a simple two-column list ================= */
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sgrid li {
+  border-top: 1px solid var(--line2);
+}
+.sgrid a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 20px;
+  gap: 4px 16px;
+  align-items: center;
+  height: 100%;
+  padding: 20px 0;
+}
+.sgrid .ic,
+.sgrid .go {
+  grid-row: 1 / 3;
+}
+.sgrid .go {
+  grid-column: 3;
+  width: 20px;
+  height: 20px;
+  color: var(--soft);
+  transition: transform 0.3s var(--ease);
+}
+.sgrid a:hover .go {
+  color: #fff;
+  transform: translateX(4px);
+}
+.sgrid a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.sgrid h3 {
+  grid-column: 2;
+  align-self: end;
+  font:
+    700 20px/1.25 "Sora",
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.sgrid p {
+  grid-column: 2;
+  align-self: start;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c4c1df;
+}
+@media (max-width: 800px) {
+  .sgrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+  .sgrid a {
+    padding: 16px 0;
+  }
+  .sgrid h3 {
+    font-size: 17px;
+  }
+  .sgrid p {
+    font-size: 15px;
   }
 }
