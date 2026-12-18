@@ -184,42 +184,6 @@ function SectionHead({
   );
 }
 
-function Viz({ kind }: { kind: System["viz"] }) {
-  if (kind === "leads")
-    return (
-      <div className="lv">
-        {strip.leads.rows.map((r, j) => (
-          <div className="lr" key={r.initials} style={{ animationDelay: `${j * 1.2}s` }}>
-            <span className="av">{r.initials}</span>
-            {r.text}
-            <em>{r.status}</em>
-          </div>
-        ))}
-      </div>
-    );
-  if (kind === "chart")
-    return (
-      <div className="bv">
-        {[42, 58, 50, 70, 64, 82, 76, 96].map((h, j) => (
-          <i key={j} style={{ height: `${h}%`, animationDelay: `${j * 0.12}s` }} />
-        ))}
-      </div>
-    );
-  return (
-    <div className="cvv">
-      <div className="cq">{strip.chat.question}</div>
-      <div className="ct">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="ca">
-        {strip.chat.answer} <span>{strip.chat.cite}</span>
-      </div>
-    </div>
-  );
-}
-
 /** A normal grid on larger screens; on phones a swipeable row with tappable dots. */
 function Rail({
   className,
@@ -379,47 +343,6 @@ function Index() {
     );
     $$(".rv,.split").forEach((n) => io.observe(n));
 
-    // Work cards: reveal, count the headline figure up, glow under the pointer.
-    const wio = new IntersectionObserver(
-      (es) =>
-        es.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const c = en.target as HTMLElement;
-          wio.unobserve(c);
-          c.classList.add("in");
-          const vb = c.querySelector<HTMLElement>(".vb");
-          const src = vb?.dataset["big"] ?? "";
-          if (!vb || still || !/\d/.test(src)) return;
-          const t0 = performance.now();
-          const tick = (t: number) => {
-            const k = Math.min((t - t0) / 1600, 1),
-              e = 1 - (1 - k) ** 4;
-            vb.textContent = src.replace(/[\d,.]+/g, (m) => {
-              const v = parseFloat(m.replace(/,/g, "")),
-                d = (m.split(".")[1] ?? "").length;
-              return (v * e).toLocaleString("en-US", {
-                minimumFractionDigits: d,
-                maximumFractionDigits: d,
-              });
-            });
-            if (k < 1) requestAnimationFrame(tick);
-            else vb.textContent = src;
-          };
-          requestAnimationFrame(tick);
-        }),
-      { threshold: 0.25 },
-    );
-    $$(".case.wk").forEach((c) => {
-      wio.observe(c);
-      const f = (e: PointerEvent) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty("--gx", `${e.clientX - r.left}px`);
-        c.style.setProperty("--gy", `${e.clientY - r.top}px`);
-      };
-      c.addEventListener("pointermove", f);
-      offs.push(() => c.removeEventListener("pointermove", f));
-    });
-
     if (fine) {
       const ring = el.querySelector<HTMLElement>("#ring")!,
         dot = el.querySelector<HTMLElement>("#dotc")!;
@@ -511,7 +434,6 @@ function Index() {
 
     return () => {
       io.disconnect();
-      wio.disconnect();
       offs.forEach((f) => f());
     };
   }, []);
@@ -822,55 +744,30 @@ function Index() {
         <section className="band" id="work" data-s="work">
           <div className="wrap">
             <SectionHead {...workIntro} />
-            <Rail className="stack" label="Projects">
-              {systems.map((s, i) => (
-                <article className={`case glass wk ${i % 2 ? "fr" : "fl"}`} key={s.name}>
-                  <div>
-                    <span className="k">{s.kicker}</span>
-                    <h3>{s.name}</h3>
-                    <p>
-                      <b>Problem.</b> {s.problem}
-                    </p>
-                    <p>
-                      <b>Solution.</b> {s.solution}
-                    </p>
-                    {s.stack.length > 0 && (
-                      <div className="tags">
-                        {s.stack.map((t) => (
-                          <span key={t}>{t}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div className="side">
-                    <div className="cv">
-                      <Viz kind={s.viz} />
-                    </div>
-                    <div>
-                      <div className="vb" data-big={s.big}>
-                        {s.big}
-                      </div>
-                      <div className="mut">{s.bigLabel}</div>
-                    </div>
-                    {s.checks.map((c) => (
-                      <div className="v" key={c}>
-                        <Check />
-                        {c}
-                      </div>
+            <Rail className="projs" label="Projects">
+              {systems.map((s) => (
+                <article className="proj glass rv" key={s.name}>
+                  <img src={s.image} alt={s.alt} width={1200} height={750} loading="lazy" />
+                  <div className="kind">{s.kicker}</div>
+                  <h3>{s.name}</h3>
+                  <p>{s.body}</p>
+                  <div className="acts">
+                    {s.links.map((l, i) => (
+                      <a
+                        className={i ? "srclink" : "btn gh"}
+                        key={l.label}
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {l.label}
+                      </a>
                     ))}
-                    <div className="links">
-                      {s.links.map((l) => (
-                        <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
-                          {l.label}
-                          <ArrowUpRight />
-                        </a>
-                      ))}
-                    </div>
-                    <p className="mut dnote">{demoNote}</p>
                   </div>
                 </article>
               ))}
             </Rail>
+            <p className="demo">{demoNote}</p>
           </div>
         </section>
 

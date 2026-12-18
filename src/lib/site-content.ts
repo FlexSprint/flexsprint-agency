@@ -171,30 +171,20 @@ export const workIntro = {
 export type System = {
   kicker: string;
   name: string;
-  viz: "leads" | "chart" | "chat";
-  problem: string;
-  solution: string;
-  stack: string[];
-  big: string;
-  bigLabel: string;
-  checks: string[];
+  image: string;
+  alt: string;
+  body: string;
   links: { label: string; href: string }[];
 };
-
 export const demoNote = "The demo may take up to 30 seconds to start.";
 
 export const systems: System[] = [
   {
     kicker: "Lead follow-up system",
     name: "LeadPulse AI",
-    viz: "leads",
-    problem: "Enquiries sit in inboxes for hours, and slow replies mean lost deals.",
-    solution:
-      "Every new enquiry lands in one place, a reply is drafted for you to approve in minutes, and follow-ups go out on time without anyone chasing them.",
-    stack: [],
-    big: "Every lead",
-    bigLabel: "captured, tracked and followed up",
-    checks: ["Replies drafted in minutes, not hours", "Whole sales pipeline on one screen"],
+    image: "/shots/leadpulse.webp",
+    alt: "LeadPulse AI dashboard showing new and contacted leads",
+    body: "Every enquiry lands in one place, with a drafted reply ready for you to approve.",
     links: [
       { label: "Try the live demo", href: "https://fastflex-leadflow-web-xzxq.onrender.com" },
       { label: "See the code", href: "https://github.com/FlexSprint/agency-lead-automation" },
@@ -203,17 +193,9 @@ export const systems: System[] = [
   {
     kicker: "Reporting dashboard",
     name: "MetricLens AI",
-    viz: "chart",
-    problem: "Teams lose hours every week cleaning spreadsheets just to see their own numbers.",
-    solution:
-      "Upload the usual Excel or CSV export and get clean data, live charts, and answers to questions asked in plain English.",
-    stack: [],
-    big: "1 upload",
-    bigLabel: "from messy spreadsheet to live dashboard",
-    checks: [
-      "Ask questions in plain English, get exact numbers",
-      "Clean report ready to download any time",
-    ],
+    image: "/shots/metriclens.webp",
+    alt: "MetricLens AI dashboard with revenue, profit and monthly sales bars",
+    body: "Upload a messy spreadsheet and get clean data, live charts and answers in plain English.",
     links: [
       { label: "Try the live demo", href: "https://metriclens-ai.onrender.com" },
       { label: "See the code", href: "https://github.com/FlexSprint/metriclens-ai" },
@@ -222,15 +204,9 @@ export const systems: System[] = [
   {
     kicker: "Customer support assistant",
     name: "KnowBase AI",
-    viz: "chat",
-    problem:
-      "Staff answer the same customer questions again and again, digging through scattered PDFs and policies.",
-    solution:
-      "An assistant that answers from your own documents and shows the exact page each answer came from, so customers and staff can trust it.",
-    stack: [],
-    big: "24/7",
-    bigLabel: "answers from your own documents",
-    checks: ["Every answer shows its source", "Answers only from your documents"],
+    image: "/shots/knowbase.webp",
+    alt: "KnowBase AI answering a refund question and showing its source document",
+    body: "Answers customer questions from your own documents and shows where each answer came from.",
     links: [
       { label: "Try the live demo", href: "https://knowbase-ai-rvjn.onrender.com" },
       { label: "See the code", href: "https://github.com/FlexSprint/knowbase-ai" },
