@@ -242,6 +242,8 @@ export type System = {
   links: { label: string; href: string }[];
 };
 
+export const demoNote = "The demo may take up to 30 seconds to start.";
+
 export const systems: System[] = [
   {
     kicker: "Lead follow-up system",
@@ -455,7 +457,7 @@ export const faqs = [
   },
   {
     q: "How do payments work?",
-    a: "A 50% deposit starts the project and the remaining 50% is due when you approve the finished work, before final handover. You can pay by card, bank transfer or UPI.",
+    a: "A 50% deposit starts the project and the remaining 50% is due when you approve the finished work, before final handover. You can pay by international bank transfer or PayPal.",
   },
   {
     q: "Do you work white-label for agencies?",

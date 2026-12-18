@@ -25,6 +25,7 @@ import {
   process,
   workIntro,
   systems,
+  demoNote,
   whyIntro,
   why,
   pricingIntro,
@@ -871,6 +872,7 @@ function Index() {
                         </a>
                       ))}
                     </div>
+                    <p className="mut dnote">{demoNote}</p>
                   </div>
                 </article>
               ))}
