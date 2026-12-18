@@ -1,7 +1,7 @@
 // All site copy, links and figures live here; pages only render it.
 
-// The live address, used for link previews. Change it when the custom domain goes live.
-export const siteUrl = "https://flexsprint-agency.onrender.com";
+// The live address, used for link previews.
+export const siteUrl = "https://flexsprint.dev";
 
 export const site = {
   name: "FlexSprint",
