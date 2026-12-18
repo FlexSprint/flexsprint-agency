@@ -98,103 +98,41 @@ export const servicesIntro = {
   eyebrow: "Services",
   title: "What we build",
   accent: "for your business.",
-  body: "Pick the problem you want solved. Every project starts with a free 15-minute call and a fixed quote, so you know the cost before any work begins.",
+  body: "Pick one to ask about it. Every project starts with a free 15-minute call and a fixed quote.",
 };
 
-export type Service = {
-  icon: IconName;
-  tag: string;
-  title: string;
-  hook: string;
-  body: string;
-  gets: string[];
-  bestFor: string;
-};
+export type Service = { icon: IconName; title: string; body: string };
 
 export const services: Service[] = [
   {
     icon: "zap",
-    tag: "Automation",
     title: "AI Automations & Assistants",
-    hook: "Stop losing leads to slow replies.",
-    body: "We connect your website forms, inbox and CRM so every enquiry is captured, answered and followed up automatically.",
-    gets: [
-      "Lead capture page and simple CRM",
-      "AI-drafted replies you approve",
-      "Automatic follow-up reminders",
-      "Chat assistant trained on your documents",
-    ],
-    bestFor: "Agencies, home services, real estate",
+    body: "Every enquiry is captured, gets a drafted reply for you to approve, and is followed up on time.",
   },
   {
     icon: "chart",
-    tag: "Data & reporting",
     title: "Data Analysis & Live Dashboards",
-    hook: "Stop rebuilding the same report every week.",
-    body: "Upload your Excel or CSV exports once. We clean them automatically and turn them into a live dashboard your team can trust.",
-    gets: [
-      "Automatic spreadsheet cleanup",
-      "Live KPI dashboard and charts",
-      "Ask questions in plain English",
-      "One-click clean exports",
-    ],
-    bestFor: "Sales, operations and finance teams",
+    body: "Your Excel or CSV files become one live dashboard, so nobody rebuilds the same report each week.",
   },
   {
     icon: "code",
-    tag: "Development",
     title: "Custom Web Development",
-    hook: "Get the tool your team actually needs.",
-    body: "Client portals, admin panels and SaaS products, built to be secure and fast, and handed over fully to you.",
-    gets: [
-      "Client portals and admin panels",
-      "A first version of your product, ready to launch",
-      "Secure logins and safe data storage",
-      "Everything handed over and owned by you",
-    ],
-    bestFor: "Startups and growing businesses",
+    body: "Client portals, admin panels and first versions of new products, handed over fully to you.",
   },
   {
     icon: "spark",
-    tag: "Design",
     title: "Web App & Dashboard UI/UX",
-    hook: "Make your product easy to use.",
-    body: "Clean, readable interfaces for dashboards and web apps, designed and built straight into code, so what you approve is what ships.",
-    gets: [
-      "Dashboard and app screen design",
-      "Dark and light themes",
-      "Works on every screen size",
-      "What you approve is exactly what gets built",
-    ],
-    bestFor: "SaaS products and internal tools",
+    body: "Clear, easy screens for software you have or are planning, built straight into code.",
   },
   {
     icon: "chat",
-    tag: "WhatsApp",
     title: "WhatsApp Assistant",
-    hook: "Reply to every customer in a minute, day or night.",
-    body: "A WhatsApp assistant answers common questions, collects customer details and books appointments, then hands tricky chats to you.",
-    gets: [
-      "Instant answers to common questions",
-      "Customer details saved automatically",
-      "Appointment and enquiry booking",
-      "Hand-off to you when a person is needed",
-    ],
-    bestFor: "Clinics, salons, shops and local services",
+    body: "Answers common questions, takes customer details and bookings, and passes tricky chats to you.",
   },
   {
     icon: "code",
-    tag: "Website",
     title: "Website Rebuild",
-    hook: "Turn an outdated site into one that brings enquiries.",
-    body: "We rebuild your current site so it loads fast, looks right on phones and makes it obvious how to contact you.",
-    gets: [
-      "Clear, modern design on every screen size",
-      "Fast loading and basic search visibility",
-      "Contact form and WhatsApp button",
-      "Fixed price and a launch date up front",
-    ],
-    bestFor: "Businesses with an old or slow website",
+    body: "A faster, clearer site that looks right on phones, with a contact form and WhatsApp button.",
   },
 ];
 
@@ -333,7 +271,6 @@ export const pricingIntro = {
 };
 
 export type PricingTier = {
-  badge: string;
   name: string;
   priceUsd: string;
   priceInr: string;
@@ -346,7 +283,6 @@ export type PricingTier = {
 
 export const pricingTiers: PricingTier[] = [
   {
-    badge: "Starter Sprint",
     name: "Automation or Dashboard",
     priceUsd: "From $399",
     priceInr: "From ₹24,999",
@@ -357,11 +293,10 @@ export const pricingTiers: PricingTier[] = [
       "Your existing spreadsheets and tools connected, no rework",
       "A walkthrough and simple guide for your team",
     ],
-    cta: "Scope starter build",
+    cta: "Ask about this",
     serviceValue: "Data Analysis & Live Dashboards",
   },
   {
-    badge: "Most popular",
     name: "Custom AI Web System",
     priceUsd: "From $899",
     priceInr: "From ₹74,999",
@@ -372,12 +307,11 @@ export const pricingTiers: PricingTier[] = [
       "Admin controls so you manage users and data yourself",
       "You own everything: the code, the data, no lock-in",
     ],
-    cta: "Scope custom system",
+    cta: "Ask about this",
     serviceValue: "Custom Web Development",
     featured: true,
   },
   {
-    badge: "Multi-system",
     name: "Full Operations Suite",
     priceUsd: "Custom quote",
     priceInr: "Custom quote",
@@ -388,7 +322,7 @@ export const pricingTiers: PricingTier[] = [
       "Delivered in clear phases with a date for each",
       "Team training and a full handover session",
     ],
-    cta: "Request custom quote",
+    cta: "Ask for a quote",
     serviceValue: "AI Automations & Assistants",
   },
 ];
@@ -402,7 +336,6 @@ export const included = [
 ];
 
 export const carePlan = {
-  badge: "Optional add-on",
   name: "Care Plan",
   priceUsd: "$79",
   priceInr: "₹4,999",

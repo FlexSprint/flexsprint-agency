@@ -127,6 +127,19 @@ const Logo = ({ id }: { id: string }) => (
   </svg>
 );
 
+function Ticks({ items }: { items: string[] }) {
+  return (
+    <ul className="ticks">
+      {items.map((x) => (
+        <li key={x}>
+          <Check />
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Heading whose words rise out of a mask when scrolled into view; `accent` words are muted. */
 function Split({ text, accent }: { text: string; accent?: string }) {
   const words = (s: string, offset: number) =>
@@ -278,6 +291,7 @@ function Index() {
   const [pct, setPct] = useState(0);
   const [ready, setReady] = useState(false);
   const [inr, setInr] = useState(false);
+  const [service, setService] = useState(services[0]?.title ?? "");
   const [open, setOpen] = useState<number | null>(null);
   const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "fallback" | "error">(
     "idle",
@@ -422,12 +436,6 @@ function Index() {
           dot.style.transform = `translate(${cx}px,${cy}px)`;
           const t = e.target as Element | null;
           ring.classList.toggle("big", !!t?.closest?.("a,button"));
-          const svc = t?.closest?.<HTMLElement>(".svc");
-          if (svc) {
-            const r = svc.getBoundingClientRect();
-            svc.style.setProperty("--x", `${e.clientX - r.left}px`);
-            svc.style.setProperty("--y", `${e.clientY - r.top}px`);
-          }
         },
         { passive: true },
       );
@@ -774,36 +782,19 @@ function Index() {
         <section className="band" id="services" data-s="services">
           <div className="wrap">
             <SectionHead {...servicesIntro} />
-            <Rail className="svcg" label="Services">
+            <ul className="sgrid rv">
               {services.map((s) => (
-                <article className="svc glass rv" key={s.title}>
-                  <div className="sv-top">
+                <li key={s.title}>
+                  <a href="#contact" onClick={() => setService(s.title)}>
                     <span className="ic">
                       <Icon name={s.icon} />
                     </span>
-                    <span className="sv-k">{s.tag}</span>
-                  </div>
-                  <h3>{s.title}</h3>
-                  <p className="hook">{s.hook}</p>
-                  <p>{s.body}</p>
-                  <h4>What you get</h4>
-                  <ul>
-                    {s.gets.map((g) => (
-                      <li key={g}>
-                        <Check />
-                        {g}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="sv-f">
-                    <span>Best for: {s.bestFor}</span>
-                    <a className="sv-l" href="#contact">
-                      Get a quote <ArrowUpRight />
-                    </a>
-                  </div>
-                </article>
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                  </a>
+                </li>
               ))}
-            </Rail>
+            </ul>
           </div>
         </section>
 
@@ -925,69 +916,45 @@ function Index() {
                 </button>
               </div>
             </div>
-            <div className="pgrid">
-              <aside className="pside">
-                <div className="inc glass rv">
-                  <h4>Every plan includes</h4>
-                  <ul>
-                    {included.map((x) => (
-                      <li key={x}>
-                        <Check />
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="care glass rv">
-                  <span className="badge">{carePlan.badge}</span>
-                  <h3>{carePlan.name}</h3>
-                  <div className="cp">
-                    <b>{inr ? carePlan.priceInr : carePlan.priceUsd}</b>
-                    <span>/ month</span>
+            <Rail className="plans" label="Pricing plans">
+              {pricingTiers.map((t) => (
+                <article className={`plan glass rv${t.featured ? " feat" : ""}`} key={t.name}>
+                  <div>
+                    <h3>{t.name}</h3>
+                    <div className="mut">{t.cadence}</div>
                   </div>
-                  <p>{carePlan.body}</p>
-                  <a className="btn gh" href="#contact">
-                    {carePlan.cta}
+                  <div>
+                    <div className="amount">{inr ? t.priceInr : t.priceUsd}</div>
+                    <div className="mut">
+                      {t.priceUsd.startsWith("From")
+                        ? "one-time, fixed price"
+                        : "agreed after your free call"}
+                    </div>
+                  </div>
+                  <Ticks items={t.features} />
+                  <a
+                    className={`btn ${t.featured ? "pri" : "gh"}`}
+                    href="#contact"
+                    onClick={() => setService(t.serviceValue)}
+                  >
+                    {t.cta}
                   </a>
-                </div>
-              </aside>
-              <div className="pmain">
-                <Rail className="tiers" label="Pricing plans">
-                  {pricingTiers.map((t, i) => (
-                    <article
-                      className={`tier glass rv${t.featured ? " feat" : ""}`}
-                      key={t.name}
-                      style={{ transitionDelay: `${i * 0.1}s` }}
-                    >
-                      <div className="t-head">
-                        <span className="badge">{t.badge}</span>
-                        <h3>{t.name}</h3>
-                        <div className="mut">{t.cadence}</div>
-                      </div>
-                      <div className={`t-price${t.priceUsd.startsWith("From") ? "" : " q"}`}>
-                        <div className="price" key={inr ? "inr" : "usd"}>
-                          {inr ? t.priceInr : t.priceUsd}
-                        </div>
-                        <span className="once">
-                          {t.priceUsd.startsWith("From")
-                            ? "one-time, fixed price"
-                            : "scoped after your audit"}
-                        </span>
-                      </div>
-                      <ul>
-                        {t.features.map((f) => (
-                          <li key={f}>
-                            <Check />
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                      <a className={`btn${t.featured ? "" : " gh"}`} href="#contact">
-                        {t.cta}
-                      </a>
-                    </article>
-                  ))}
-                </Rail>
+                </article>
+              ))}
+            </Rail>
+            <div className="extra glass rv">
+              <div>
+                <h3>Every plan includes</h3>
+                <Ticks items={included} />
+              </div>
+              <div>
+                <h3>
+                  {carePlan.name} (optional): {inr ? carePlan.priceInr : carePlan.priceUsd} a month
+                </h3>
+                <p>{carePlan.body}</p>
+                <p>
+                  <a href="#contact">{carePlan.cta}</a>
+                </p>
               </div>
             </div>
           </div>
@@ -1142,7 +1109,12 @@ function Index() {
                 />
                 <label>
                   Service
-                  <select id="fs" name="service">
+                  <select
+                    id="fs"
+                    name="service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                  >
                     {services.map((s) => (
                       <option key={s.title}>{s.title}</option>
                     ))}
