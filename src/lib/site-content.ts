@@ -176,7 +176,7 @@ export type System = {
   body: string;
   links: { label: string; href: string }[];
 };
-export const demoNote = "The demo may take up to 30 seconds to start.";
+export const demoNote = "The demo may take about a minute to start.";
 
 export const systems: System[] = [
   {
@@ -388,7 +388,7 @@ export const contact = {
 
 export const privacy = {
   title: "Privacy policy",
-  updated: "18 December 2026",
+  updated: "19 December 2026",
   intro:
     "This page explains what personal details FlexSprint collects, why, and what you can ask us to do with them. FlexSprint is run by Penumudi Venkata Sai from Andhra Pradesh, India.",
   sections: [
@@ -419,7 +419,7 @@ export const privacy = {
       body: [
         "Formspree receives the form and sends it to our Gmail inbox, which is run by Google.",
         "WhatsApp handles messages you send us there.",
-        "Render hosts this website, and Google Fonts supplies its fonts. Like most web services, they receive technical details such as your IP address.",
+        "Cloudflare hosts this website, and Google Fonts supplies its fonts. Like most web services, they receive technical details such as your IP address.",
         "These companies may store data outside your country, including in the United States. We read and reply to messages from India.",
       ],
     },

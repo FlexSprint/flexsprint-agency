@@ -12,8 +12,9 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: `${siteUrl}/privacy` },
+      { property: "og:url", content: `${siteUrl}/privacy/` },
     ],
+    links: [{ rel: "canonical", href: `${siteUrl}/privacy/` }],
   }),
   component: Privacy,
 });

@@ -63,6 +63,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: `${siteUrl}/og-image.png` },
     ],
+    links: [{ rel: "canonical", href: `${siteUrl}/` }],
     // Tells Google to show "FlexSprint" as the site name instead of the web address.
     scripts: [
       {
