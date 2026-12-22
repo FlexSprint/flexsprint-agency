@@ -11,7 +11,7 @@ export const site = {
     "AI automations, live dashboards and custom web apps that save your team hours every week, delivered at a fixed price.",
   liveSystemsLabel: "3 live systems you can try today",
   founder: "Venkata Sai",
-  location: "Andhra Pradesh, India · Remote worldwide",
+  location: "Hyderabad, Telangana, India · Remote worldwide",
   email: "flexsprint.studio@gmail.com",
   phone: "+91 7009269279",
   phoneHref: "tel:+917009269279",
@@ -385,7 +385,7 @@ export const privacy = {
   title: "Privacy policy",
   updated: "19 December 2026",
   intro:
-    "This page explains what personal details FlexSprint collects, why, and what you can ask us to do with them. FlexSprint is run by Venkata Sai from Andhra Pradesh, India.",
+    "This page explains what personal details FlexSprint collects, why, and what you can ask us to do with them. FlexSprint is run by Venkata Sai from Hyderabad, Telangana, India.",
   sections: [
     {
       heading: "What we collect",
