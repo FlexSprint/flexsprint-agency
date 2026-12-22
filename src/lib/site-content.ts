@@ -10,7 +10,7 @@ export const site = {
   heroSub:
     "AI automations, live dashboards and custom web apps that save your team hours every week, delivered at a fixed price.",
   liveSystemsLabel: "3 live systems you can try today",
-  founder: "Penumudi Venkata Sai",
+  founder: "Venkata Sai",
   location: "Andhra Pradesh, India · Remote worldwide",
   email: "flexsprint.studio@gmail.com",
   phone: "+91 7009269279",
@@ -324,7 +324,7 @@ export const about = {
   quote:
     "No generic templates and no slow agency handoffs: you get a working system, a fixed price and full ownership.",
   paragraphs: [
-    "FlexSprint is a small AI automation and web studio founded by Penumudi Venkata Sai, with hands-on experience from Handshake AI, Scaler AI Labs, upGrad and Outlier AI.",
+    "FlexSprint is a small AI automation and web studio founded by Venkata Sai, with hands-on experience from Handshake AI, Scaler AI Labs, upGrad and Outlier AI.",
     "You work directly with the person building your system. Every project runs in short milestones at a fixed price, is tested before handover, and is fully yours when it is done.",
   ],
 };
@@ -390,7 +390,7 @@ export const privacy = {
   title: "Privacy policy",
   updated: "19 December 2026",
   intro:
-    "This page explains what personal details FlexSprint collects, why, and what you can ask us to do with them. FlexSprint is run by Penumudi Venkata Sai from Andhra Pradesh, India.",
+    "This page explains what personal details FlexSprint collects, why, and what you can ask us to do with them. FlexSprint is run by Venkata Sai from Andhra Pradesh, India.",
   sections: [
     {
       heading: "What we collect",
