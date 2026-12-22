@@ -250,7 +250,6 @@ export const pricingIntro = {
 export type PricingTier = {
   name: string;
   priceUsd: string;
-  priceInr: string;
   note: string;
   features: string[];
   cta: string;
@@ -262,7 +261,6 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Starter Sprint",
     priceUsd: "From $399",
-    priceInr: "From ₹24,999",
     note: "one-time, fixed price",
     features: [
       "One slow task automated, or one live dashboard",
@@ -275,7 +273,6 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Custom AI Web System",
     priceUsd: "From $899",
-    priceInr: "From ₹74,999",
     note: "one-time, fixed price",
     features: [
       "A portal or app built around your workflow",
@@ -289,7 +286,6 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Full Operations Suite",
     priceUsd: "Custom quote",
-    priceInr: "Custom quote",
     note: "scoped after your audit",
     features: [
       "Leads, reports and support in one place",
@@ -312,7 +308,6 @@ export const included = [
 export const carePlan = {
   name: "Optional Care Plan",
   priceUsd: "$79 / month",
-  priceInr: "₹4,999 / month",
   body: "Fixes, small updates and monitoring after launch. Cancel any time.",
   cta: "Ask about the Care Plan",
 };
@@ -360,7 +355,7 @@ export const faqs = [
   },
   {
     q: "How are projects priced?",
-    a: "Fixed milestones after a free 15-minute audit, from $399 (₹24,999) for a focused automation or dashboard build and from $899 (₹74,999) for a complete custom AI web system. After launch, an optional Care Plan at $79/mo (₹4,999/mo) covers fixes, small updates and monitoring.",
+    a: "Fixed milestones after a free 15-minute audit, from $399 for a focused automation or dashboard build and from $899 for a complete custom AI web system. After launch, an optional Care Plan at $79/mo covers fixes, small updates and monitoring.",
   },
   {
     q: "How do payments work?",

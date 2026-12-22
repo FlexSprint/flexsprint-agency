@@ -268,7 +268,6 @@ function Index() {
   const root = useRef<HTMLDivElement>(null);
   const [pct, setPct] = useState(0);
   const [ready, setReady] = useState(false);
-  const [inr, setInr] = useState(false);
   const [service, setService] = useState(services[0]?.title ?? "");
   const [open, setOpen] = useState<number | null>(null);
   const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "fallback" | "error">(
@@ -818,23 +817,13 @@ function Index() {
                 <Split text={pricingIntro.title} accent={pricingIntro.accent} />
                 <p className="lede rv">{pricingIntro.body}</p>
               </div>
-              {/* State lives in data-cur: changing className would drop the "in" class the reveal adds. */}
-              <div className="ccy glass rv" data-cur={inr ? "inr" : "usd"}>
-                <span className="k" />
-                <button type="button" aria-pressed={!inr} onClick={() => setInr(false)}>
-                  USD
-                </button>
-                <button type="button" aria-pressed={inr} onClick={() => setInr(true)}>
-                  INR
-                </button>
-              </div>
             </div>
             <div className="plans">
               {pricingTiers.map((t) => (
                 <article className={`plan glass rv${t.badge ? " feat" : ""}`} key={t.name}>
                   {t.badge && <span className="badge">{t.badge}</span>}
                   <h3>{t.name}</h3>
-                  <div className="amount">{inr ? t.priceInr : t.priceUsd}</div>
+                  <div className="amount">{t.priceUsd}</div>
                   <div className="terms">{t.note}</div>
                   <ul>
                     {t.features.map((f) => (
@@ -869,8 +858,7 @@ function Index() {
             </div>
             <div className="care rv">
               <p>
-                <b>{carePlan.name}:</b> {inr ? carePlan.priceInr : carePlan.priceUsd}.{" "}
-                {carePlan.body}
+                <b>{carePlan.name}:</b> {carePlan.priceUsd}. {carePlan.body}
               </p>
               <a className="btn gh" href="#contact">
                 {carePlan.cta}

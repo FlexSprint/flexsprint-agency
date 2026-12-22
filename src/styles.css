@@ -1318,42 +1318,6 @@ body.ready .hup {
   align-items: end;
   gap: 24px;
 }
-.ccy {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 999px;
-  position: relative;
-}
-.ccy button {
-  all: unset;
-  cursor: pointer;
-  position: relative;
-  z-index: 1;
-  min-height: 42px;
-  padding: 0 22px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--soft);
-  transition: color 0.3s;
-}
-.ccy button[aria-pressed="true"] {
-  color: #fff;
-}
-.ccy .k {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc(50% - 4px);
-  border-radius: 999px;
-  background: linear-gradient(135deg, #6b6bff, #4d4dff);
-  transition: transform 0.5s var(--ease);
-}
-.ccy[data-cur="inr"] .k {
-  transform: translateX(100%);
-}
 
 /* about */
 .about {
